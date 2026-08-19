@@ -1,0 +1,3819 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="KEMET product details"
+    >
+
+    <title>KEMET | Product</title>
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #080808;
+            --black-2: #0e0e0d;
+            --black-3: #151513;
+
+            --gold: #c6a15b;
+            --gold-light: #e4c47d;
+            --gold-dark: #80602d;
+
+            --white: #f5f1e8;
+            --soft-white: #d8d2c7;
+
+            --gray: #8b877e;
+            --dark-gray: #555149;
+
+            --border: rgba(255,255,255,0.08);
+            --gold-border: rgba(198,161,91,0.25);
+
+            --danger: #d66e68;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 85% 10%,
+                    rgba(198,161,91,0.07),
+                    transparent 28%
+                ),
+                #080808;
+
+            color: var(--white);
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            opacity: 0.35;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.015) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.015) 1px,
+                    transparent 1px
+                );
+
+            background-size: 75px 75px;
+
+            z-index: -1;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =====================================================
+           TOP BAR
+        ===================================================== */
+
+        .top-bar {
+            height: 34px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 0 20px;
+
+            border-bottom:
+                1px solid var(--border);
+
+            background:
+                rgba(16,16,14,0.8);
+
+            color: #77736b;
+
+            font-size: 8px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+        .top-bar strong {
+            color: var(--gold-light);
+
+            margin-left: 5px;
+        }
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .header {
+            height: 80px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            background:
+                rgba(8,8,8,0.92);
+
+            backdrop-filter:
+                blur(20px);
+
+            border-bottom:
+                1px solid var(--border);
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 0 42px;
+        }
+
+        .header-inner {
+            width: 100%;
+
+            max-width: 1500px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+        }
+
+        /* =====================================================
+           LOGO
+        ===================================================== */
+
+        .logo {
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            min-width: 155px;
+        }
+
+        .logo-symbol {
+            width: 40px;
+
+            height: 40px;
+
+            border: 1px solid var(--gold);
+
+            color: var(--gold-light);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-family: Georgia, serif;
+
+            font-size: 20px;
+
+            position: relative;
+        }
+
+        .logo-symbol::after {
+            content: "";
+
+            position: absolute;
+
+            width: 5px;
+
+            height: 5px;
+
+            background:
+                var(--gold);
+
+            top: -3px;
+
+            right: -3px;
+        }
+
+        .logo-text strong {
+            display: block;
+
+            font-size: 17px;
+
+            letter-spacing: 6px;
+        }
+
+        .logo-text small {
+            display: block;
+
+            margin-top: 3px;
+
+            color: #555149;
+
+            font-size: 6px;
+
+            letter-spacing: 2px;
+        }
+
+        /* =====================================================
+           SEARCH
+        ===================================================== */
+
+        .search {
+            flex: 1;
+
+            max-width: 600px;
+
+            position: relative;
+        }
+
+        .search input {
+            width: 100%;
+
+            height: 44px;
+
+            border-radius: 30px;
+
+            border:
+                1px solid var(--border);
+
+            background:
+                rgba(255,255,255,0.03);
+
+            color: var(--white);
+
+            outline: none;
+
+            padding:
+                0 48px 0 19px;
+
+            font-size: 10px;
+
+            transition: 0.3s;
+        }
+
+        .search input:focus {
+            border-color:
+                var(--gold-border);
+
+            background:
+                rgba(198,161,91,0.035);
+        }
+
+        .search input::placeholder {
+            color: #5b5750;
+        }
+
+        .search button {
+            position: absolute;
+
+            right: 5px;
+
+            top: 5px;
+
+            width: 34px;
+
+            height: 34px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            color: var(--gold-light);
+
+            background:
+                rgba(198,161,91,0.1);
+
+            transition: 0.3s;
+        }
+
+        .search button:hover {
+            background:
+                var(--gold);
+
+            color: #111;
+        }
+
+        /* =====================================================
+           HEADER ACTIONS
+        ===================================================== */
+
+        .header-actions {
+            margin-left: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+        }
+
+        .header-btn {
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid var(--border);
+
+            background:
+                rgba(255,255,255,0.025);
+
+            color: #858077;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+
+            transition: 0.3s;
+        }
+
+        .header-btn:hover {
+            color:
+                var(--gold-light);
+
+            border-color:
+                var(--gold-border);
+
+            transform:
+                translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+
+            top: -3px;
+
+            right: -3px;
+
+            min-width: 17px;
+
+            height: 17px;
+
+            padding: 0 4px;
+
+            border-radius: 50%;
+
+            background:
+                var(--gold);
+
+            color: #111;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 8px;
+
+            font-weight: bold;
+        }
+
+        /* =====================================================
+           BREADCRUMB
+        ===================================================== */
+
+        .breadcrumb-area {
+            width:
+                min(
+                    1450px,
+                    calc(100% - 50px)
+                );
+
+            margin:
+                0 auto;
+
+            padding:
+                25px 0;
+        }
+
+        .breadcrumb {
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color: #5f5b54;
+
+            font-size: 8px;
+
+            letter-spacing: 0.5px;
+        }
+
+        .breadcrumb a:hover {
+            color:
+                var(--gold-light);
+        }
+
+        .breadcrumb .current {
+            color:
+                #a39e94;
+
+            max-width: 260px;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+        .arrow {
+            color:
+                var(--gold-dark);
+        }
+
+        /* =====================================================
+           PRODUCT MAIN
+        ===================================================== */
+
+        .main {
+            width:
+                min(
+                    1450px,
+                    calc(100% - 50px)
+                );
+
+            margin: auto;
+
+            padding:
+                10px 0 90px;
+        }
+
+        .product-layout {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1.08fr)
+                minmax(400px, 0.92fr);
+
+            gap: 70px;
+
+            align-items: start;
+        }
+
+        /* =====================================================
+           PRODUCT GALLERY
+        ===================================================== */
+
+        .gallery {
+            display: grid;
+
+            grid-template-columns:
+                82px minmax(0,1fr);
+
+            gap: 14px;
+
+            position: sticky;
+
+            top: 125px;
+        }
+
+        .thumbnails {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 9px;
+        }
+
+        .thumbnail {
+            width: 82px;
+
+            aspect-ratio: 1 / 1.18;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            background:
+                #121210;
+
+            overflow: hidden;
+
+            padding: 0;
+
+            position: relative;
+
+            transition: 0.3s;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color:
+                var(--gold);
+
+            box-shadow:
+                0 0 0 1px
+                rgba(198,161,91,0.1);
+        }
+
+        .thumbnail img {
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+        .main-image {
+            width: 100%;
+
+            aspect-ratio: 4 / 5;
+
+            max-height: 720px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #191917,
+                    #0e0e0d
+                );
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 5px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+        .main-image img {
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition:
+                transform 0.6s;
+        }
+
+        .main-image:hover img {
+            transform:
+                scale(1.025);
+        }
+
+        .main-image-placeholder {
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 14px;
+
+            color: #47443d;
+
+            text-align: center;
+        }
+
+        .placeholder-symbol {
+            width: 90px;
+
+            height: 90px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid
+                rgba(198,161,91,0.18);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color:
+                rgba(198,161,91,0.45);
+
+            font-family: Georgia, serif;
+
+            font-size: 32px;
+        }
+
+        .placeholder-text {
+            font-size: 8px;
+
+            letter-spacing: 2px;
+        }
+
+        .image-label {
+            position: absolute;
+
+            left: 15px;
+
+            top: 15px;
+
+            padding:
+                7px 10px;
+
+            border-radius: 3px;
+
+            border:
+                1px solid
+                rgba(198,161,91,0.25);
+
+            background:
+                rgba(8,8,8,0.75);
+
+            color:
+                var(--gold-light);
+
+            font-size: 7px;
+
+            letter-spacing: 1px;
+
+            backdrop-filter:
+                blur(8px);
+        }
+
+        .zoom-btn {
+            position: absolute;
+
+            right: 15px;
+
+            bottom: 15px;
+
+            width: 39px;
+
+            height: 39px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.1);
+
+            background:
+                rgba(8,8,8,0.72);
+
+            color:
+                #b4aea3;
+
+            transition: 0.3s;
+        }
+
+        .zoom-btn:hover {
+            color:
+                var(--gold-light);
+
+            border-color:
+                var(--gold-border);
+        }
+
+        /* =====================================================
+           PRODUCT INFORMATION
+        ===================================================== */
+
+        .product-info {
+            padding-top: 10px;
+        }
+
+        .product-label {
+            color:
+                var(--gold);
+
+            font-size: 8px;
+
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            margin-top: 14px;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-weight: normal;
+
+            font-size:
+                clamp(
+                    32px,
+                    4vw,
+                    54px
+                );
+
+            line-height: 1.05;
+
+            letter-spacing: -1.5px;
+
+            color:
+                var(--white);
+        }
+
+        .product-short-description {
+            margin-top: 18px;
+
+            color:
+                #77736b;
+
+            font-size: 11px;
+
+            line-height: 1.8;
+
+            max-width: 570px;
+        }
+
+        /* =====================================================
+           RATING
+        ===================================================== */
+
+        .rating-row {
+            margin-top: 21px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+        }
+
+        .stars {
+            color:
+                var(--gold-light);
+
+            font-size: 11px;
+
+            letter-spacing: 2px;
+        }
+
+        .rating-number {
+            color:
+                #b0aaa0;
+
+            font-size: 9px;
+        }
+
+        .review-link {
+            color:
+                #67635c;
+
+            font-size: 9px;
+
+            text-decoration:
+                underline;
+
+            text-underline-offset:
+                3px;
+        }
+
+        /* =====================================================
+           PRICE
+        ===================================================== */
+
+        .price-section {
+            margin-top: 29px;
+
+            padding:
+                22px 0;
+
+            border-top:
+                1px solid var(--border);
+
+            border-bottom:
+                1px solid var(--border);
+        }
+
+        .price-label {
+            color:
+                #5e5a53;
+
+            font-size: 7px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+        .price {
+            margin-top: 7px;
+
+            display: flex;
+
+            align-items: baseline;
+
+            gap: 7px;
+
+            color:
+                var(--gold-light);
+
+            font-size: 29px;
+
+            font-weight: bold;
+        }
+
+        .currency {
+            color:
+                #8b806d;
+
+            font-size: 11px;
+
+            font-weight: normal;
+        }
+
+        .tax-note {
+            margin-top: 7px;
+
+            color:
+                #555149;
+
+            font-size: 8px;
+        }
+
+        /* =====================================================
+           OPTIONS
+        ===================================================== */
+
+        .option-section {
+            margin-top: 25px;
+        }
+
+        .option-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 11px;
+        }
+
+        .option-header strong {
+            color:
+                #aaa59b;
+
+            font-size: 9px;
+        }
+
+        .option-header span {
+            color:
+                #5d5952;
+
+            font-size: 8px;
+        }
+
+        .option-list {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 7px;
+        }
+
+        .option {
+            min-width: 45px;
+
+            height: 39px;
+
+            padding: 0 14px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            background:
+                rgba(255,255,255,0.02);
+
+            color:
+                #858077;
+
+            font-size: 9px;
+
+            transition: 0.3s;
+        }
+
+        .option:hover,
+        .option.active {
+            color:
+                var(--gold-light);
+
+            border-color:
+                var(--gold-border);
+
+            background:
+                rgba(198,161,91,0.06);
+        }
+
+        /* =====================================================
+           QUANTITY
+        ===================================================== */
+
+        .purchase-row {
+            margin-top: 30px;
+
+            display: flex;
+
+            gap: 10px;
+        }
+
+        .quantity {
+            height: 52px;
+
+            width: 130px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            background:
+                rgba(255,255,255,0.02);
+        }
+
+        .quantity button {
+            width: 38px;
+
+            height: 100%;
+
+            border: none;
+
+            background: transparent;
+
+            color:
+                #8a857c;
+
+            font-size: 16px;
+        }
+
+        .quantity button:hover {
+            color:
+                var(--gold-light);
+        }
+
+        .quantity-value {
+            color:
+                #d5d0c5;
+
+            font-size: 11px;
+
+            font-weight: bold;
+        }
+
+        .add-cart {
+            flex: 1;
+
+            height: 52px;
+
+            border: none;
+
+            border-radius: 4px;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #b18b4d,
+                    #d7b66f
+                );
+
+            color:
+                #11100d;
+
+            font-size: 9px;
+
+            font-weight: bold;
+
+            letter-spacing: 1.5px;
+
+            transition: 0.3s;
+        }
+
+        .add-cart:hover {
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 15px 30px
+                rgba(198,161,91,0.14);
+        }
+
+        .buy-now {
+            margin-top: 9px;
+
+            width: 100%;
+
+            height: 49px;
+
+            border:
+                1px solid
+                var(--gold-border);
+
+            border-radius: 4px;
+
+            background:
+                transparent;
+
+            color:
+                var(--gold-light);
+
+            font-size: 9px;
+
+            font-weight: bold;
+
+            letter-spacing: 1.5px;
+
+            transition: 0.3s;
+        }
+
+        .buy-now:hover {
+            background:
+                rgba(198,161,91,0.07);
+        }
+
+        /* =====================================================
+           PRODUCT META
+        ===================================================== */
+
+        .product-meta {
+            margin-top: 28px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2,1fr);
+
+            border-top:
+                1px solid var(--border);
+
+            border-bottom:
+                1px solid var(--border);
+        }
+
+        .meta-item {
+            padding:
+                17px 5px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 5px;
+        }
+
+        .meta-item:nth-child(odd) {
+            border-right:
+                1px solid var(--border);
+        }
+
+        .meta-item:nth-child(-n+2) {
+            border-bottom:
+                1px solid var(--border);
+        }
+
+        .meta-title {
+            color:
+                #aaa59b;
+
+            font-size: 8px;
+        }
+
+        .meta-text {
+            color:
+                #5f5b54;
+
+            font-size: 8px;
+
+            line-height: 1.5;
+        }
+
+        /* =====================================================
+           SELLER
+        ===================================================== */
+
+        .seller-box {
+            margin-top: 25px;
+
+            padding: 17px;
+
+            border:
+                1px solid var(--border);
+
+            background:
+                rgba(255,255,255,0.018);
+
+            border-radius: 5px;
+        }
+
+        .seller-label {
+            color:
+                #5e5a53;
+
+            font-size: 7px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+        .seller-content {
+            margin-top: 13px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+        }
+
+        .seller-info {
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+        }
+
+        .seller-avatar {
+            width: 40px;
+
+            height: 40px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #b28a4b,
+                    #684a24
+                );
+
+            color: #15110a;
+
+            font-weight: bold;
+
+            font-size: 12px;
+        }
+
+        .seller-name {
+            color:
+                #c3beb3;
+
+            font-size: 10px;
+        }
+
+        .seller-status {
+            margin-top: 4px;
+
+            color:
+                #656159;
+
+            font-size: 7px;
+        }
+
+        .seller-view {
+            height: 35px;
+
+            padding: 0 13px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 20px;
+
+            background: transparent;
+
+            color:
+                #888279;
+
+            font-size: 8px;
+        }
+
+        .seller-view:hover {
+            color:
+                var(--gold-light);
+
+            border-color:
+                var(--gold-border);
+        }
+
+        /* =====================================================
+           DESCRIPTION SECTION
+        ===================================================== */
+
+        .details-section {
+            margin-top: 90px;
+
+            border-top:
+                1px solid var(--border);
+
+            padding-top: 45px;
+        }
+
+        .details-heading {
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 29px;
+
+            font-weight: normal;
+        }
+
+        .details-grid {
+            margin-top: 28px;
+
+            display: grid;
+
+            grid-template-columns:
+                1.3fr 0.7fr;
+
+            gap: 50px;
+        }
+
+        .description {
+            color:
+                #77736b;
+
+            font-size: 10px;
+
+            line-height: 2;
+        }
+
+        .specifications {
+            border:
+                1px solid var(--border);
+
+            border-radius: 5px;
+
+            overflow: hidden;
+        }
+
+        .spec-row {
+            min-height: 45px;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            align-items: center;
+
+            padding: 0 15px;
+
+            border-bottom:
+                1px solid var(--border);
+
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-row span:first-child {
+            color:
+                #5f5b54;
+
+            font-size: 8px;
+        }
+
+        .spec-row span:last-child {
+            color:
+                #aaa59b;
+
+            font-size: 8px;
+
+            text-align: right;
+        }
+
+        /* =====================================================
+           RELATED
+        ===================================================== */
+
+        .related-section {
+            margin-top: 90px;
+
+            border-top:
+                1px solid var(--border);
+
+            padding-top: 45px;
+        }
+
+        .related-header {
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: space-between;
+        }
+
+        .related-header h2 {
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 29px;
+
+            font-weight: normal;
+        }
+
+        .related-header p {
+            color:
+                #5f5b54;
+
+            font-size: 8px;
+        }
+
+        .related-grid {
+            margin-top: 28px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap: 14px;
+        }
+
+        .related-card {
+            border:
+                1px solid var(--border);
+
+            border-radius: 5px;
+
+            overflow: hidden;
+
+            background:
+                rgba(255,255,255,0.02);
+
+            transition: 0.3s;
+        }
+
+        .related-card:hover {
+            transform:
+                translateY(-5px);
+
+            border-color:
+                var(--gold-border);
+        }
+
+        .related-image {
+            aspect-ratio: 1 / 1.15;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #171715,
+                    #0f0f0e
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color:
+                #45423c;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 24px;
+        }
+
+        .related-info {
+            padding: 13px;
+        }
+
+        .related-info small {
+            color:
+                var(--gold);
+
+            font-size: 6px;
+
+            letter-spacing: 1px;
+        }
+
+        .related-info h3 {
+            margin-top: 6px;
+
+            color:
+                #c8c3b9;
+
+            font-size: 10px;
+
+            font-weight: normal;
+        }
+
+        .related-price {
+            margin-top: 10px;
+
+            color:
+                var(--gold-light);
+
+            font-size: 11px;
+
+            font-weight: bold;
+        }
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast {
+            position: fixed;
+
+            right: 25px;
+
+            bottom: 25px;
+
+            z-index: 500;
+
+            min-width: 290px;
+
+            padding: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            border:
+                1px solid var(--gold-border);
+
+            border-radius: 5px;
+
+            background:
+                rgba(20,20,18,0.96);
+
+            box-shadow:
+                0 20px 50px
+                rgba(0,0,0,0.4);
+
+            transform:
+                translateY(120px);
+
+            opacity: 0;
+
+            transition: 0.4s;
+        }
+
+        .toast.show {
+            transform:
+                translateY(0);
+
+            opacity: 1;
+        }
+
+        .toast-icon {
+            width: 31px;
+
+            height: 31px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(198,161,91,0.1);
+
+            color:
+                var(--gold-light);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+        .toast strong {
+            display: block;
+
+            color:
+                #d8d2c7;
+
+            font-size: 9px;
+        }
+
+        .toast span {
+            display: block;
+
+            margin-top: 4px;
+
+            color:
+                #6c675f;
+
+            font-size: 8px;
+        }
+
+        /* =====================================================
+           LOADING
+        ===================================================== */
+
+        .loading {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 1000;
+
+            background:
+                #080808;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            gap: 20px;
+
+            transition: 0.5s;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+
+            pointer-events: none;
+        }
+
+        .loading-logo {
+            width: 55px;
+
+            height: 55px;
+
+            border:
+                1px solid var(--gold);
+
+            color:
+                var(--gold-light);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 25px;
+
+            animation:
+                loadingPulse 1.4s infinite;
+        }
+
+        @keyframes loadingPulse {
+
+            0%,
+            100% {
+                opacity: 0.45;
+                transform: scale(0.96);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+        }
+
+        .loading span {
+            color:
+                #59554d;
+
+            font-size: 7px;
+
+            letter-spacing: 3px;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+
+            .product-layout {
+                grid-template-columns:
+                    1fr;
+
+                gap: 45px;
+            }
+
+            .gallery {
+                position: static;
+
+                max-width: 800px;
+
+                margin: auto;
+
+                width: 100%;
+            }
+
+            .product-info {
+                max-width: 800px;
+
+                margin: auto;
+
+                width: 100%;
+            }
+
+            .related-grid {
+                grid-template-columns:
+                    repeat(3,1fr);
+            }
+
+        }
+
+        @media (max-width: 800px) {
+
+            .header {
+                height: auto;
+
+                padding:
+                    13px 20px;
+            }
+
+            .header-inner {
+                flex-wrap: wrap;
+            }
+
+            .logo-text {
+                display: none;
+            }
+
+            .search {
+                order: 3;
+
+                flex-basis: 100%;
+
+                max-width: none;
+            }
+
+            .header-actions {
+                margin-left: auto;
+            }
+
+            .details-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .related-grid {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .top-bar {
+                font-size: 6px;
+            }
+
+            .breadcrumb-area,
+            .main {
+                width:
+                    calc(100% - 25px);
+            }
+
+            .gallery {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .thumbnails {
+                order: 2;
+
+                flex-direction: row;
+
+                overflow-x: auto;
+            }
+
+            .thumbnail {
+                flex:
+                    0 0 65px;
+
+                width: 65px;
+            }
+
+            .main-image {
+                aspect-ratio:
+                    1 / 1.15;
+            }
+
+            .product-title {
+                font-size: 36px;
+            }
+
+            .purchase-row {
+                flex-direction: column;
+            }
+
+            .quantity {
+                width: 100%;
+            }
+
+            .related-grid {
+                grid-template-columns:
+                    repeat(2,1fr);
+
+                gap: 8px;
+            }
+
+            .toast {
+                left: 12px;
+
+                right: 12px;
+
+                min-width: 0;
+
+                bottom: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         LOADING
+    ===================================================== -->
+
+    <div
+        class="loading"
+        id="loading"
+    >
+
+        <div class="loading-logo">
+            K
+        </div>
+
+        <span>
+            KEMET
+        </span>
+
+    </div>
+
+
+    <!-- =====================================================
+         TOP BAR
+    ===================================================== -->
+
+    <div class="top-bar">
+
+        KEMET MARKETPLACE
+
+        <strong>
+            DISCOVER SOMETHING DIFFERENT
+        </strong>
+
+    </div>
+
+
+    <!-- =====================================================
+         HEADER
+    ===================================================== -->
+
+    <header class="header">
+
+        <div class="header-inner">
+
+
+            <a
+                href="shop.html"
+                class="logo"
+            >
+
+                <div class="logo-symbol">
+                    K
+                </div>
+
+                <div class="logo-text">
+
+                    <strong>
+                        KEMET
+                    </strong>
+
+                    <small>
+                        MODERN MARKETPLACE
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <div class="search">
+
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Search products..."
+                >
+
+                <button
+                    id="searchButton"
+                    type="button"
+                >
+                    ⌕
+                </button>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="header-action language-action"
+                    id="languageButton"
+                    aria-label="Change language">
+
+                    <span>
+                        EN
+                    </span>
+
+                </button>
+
+
+
+                <a
+                    href="account.html"
+                    class="header-btn"
+                    title="Account"
+                >
+                    ♙
+                </a>
+
+                <a
+                    href="cart.html"
+                    class="header-btn"
+                    title="Cart"
+                >
+
+                    ♧
+
+                    <span
+                        class="cart-count"
+                        id="cartCount"
+                    >
+                        0
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         BREADCRUMB
+    ===================================================== -->
+
+    <div class="breadcrumb-area">
+
+        <div class="breadcrumb">
+
+            <a href="shop.html">
+                Marketplace
+            </a>
+
+            <span class="arrow">
+                /
+            </span>
+
+            <span id="breadcrumbCategory">
+                Product
+            </span>
+
+            <span class="arrow">
+                /
+            </span>
+
+            <span
+                class="current"
+                id="breadcrumbName"
+            >
+                Loading...
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="main">
+
+
+        <section class="product-layout">
+
+
+            <!-- =================================================
+                 GALLERY
+            ================================================= -->
+
+            <div class="gallery">
+
+
+                <div
+                    class="thumbnails"
+                    id="thumbnails"
+                >
+                </div>
+
+
+                <div class="main-image">
+
+                    <div
+                        class="main-image-placeholder"
+                        id="imagePlaceholder"
+                    >
+
+                        <div class="placeholder-symbol">
+                            K
+                        </div>
+
+                        <div class="placeholder-text">
+                            PRODUCT IMAGE
+                        </div>
+
+                    </div>
+
+
+                    <img
+                        id="mainProductImage"
+                        src=""
+                        alt="Product"
+                        style="display:none;"
+                    >
+
+
+                    <div
+                        class="image-label"
+                        id="imageLabel"
+                    >
+                        KEMET
+                    </div>
+
+
+                    <button
+                        class="zoom-btn"
+                        id="zoomButton"
+                        type="button"
+                        title="View image"
+                    >
+                        ⛶
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 PRODUCT INFO
+            ================================================= -->
+
+            <div class="product-info">
+
+
+                <div
+                    class="product-label"
+                    id="productCategory"
+                >
+                    PRODUCT
+                </div>
+
+
+                <h1
+                    class="product-title"
+                    id="productTitle"
+                >
+                    Loading product...
+                </h1>
+
+
+                <p
+                    class="product-short-description"
+                    id="productDescription"
+                >
+                    Please wait while we load the product information.
+                </p>
+
+
+                <div class="rating-row">
+
+                    <span
+                        class="stars"
+                        id="productStars"
+                    >
+                        ★★★★★
+                    </span>
+
+                    <span
+                        class="rating-number"
+                        id="ratingNumber"
+                    >
+                        New
+                    </span>
+
+                    <a
+                        href="#reviews"
+                        class="review-link"
+                    >
+                        Reviews
+                    </a>
+
+                </div>
+
+
+                <!-- PRICE -->
+
+                <div class="price-section">
+
+                    <div class="price-label">
+                        Kemet customer price
+                    </div>
+
+                    <div class="price">
+
+                        <span id="productPrice">
+                            0
+                        </span>
+
+                        <span class="currency">
+                            EGP
+                        </span>
+
+                    </div>
+
+                    <div class="tax-note">
+                        Final price shown before checkout.
+                    </div>
+
+                </div>
+
+
+                <!-- OPTIONS -->
+
+                <div
+                    class="option-section"
+                    id="sizeSection"
+                    style="display:none;"
+                >
+
+                    <div class="option-header">
+
+                        <strong>
+                            Select option
+                        </strong>
+
+                        <span>
+                            Required
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="option-list"
+                        id="optionList"
+                    >
+                    </div>
+
+                </div>
+
+
+                <!-- PURCHASE -->
+
+                <div class="purchase-row">
+
+
+                    <div class="quantity">
+
+                        <button
+                            id="decreaseQuantity"
+                            type="button"
+                        >
+                            −
+                        </button>
+
+                        <span
+                            class="quantity-value"
+                            id="quantityValue"
+                        >
+                            1
+                        </span>
+
+                        <button
+                            id="increaseQuantity"
+                            type="button"
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="add-cart"
+                        id="addCartButton"
+                        type="button"
+                    >
+                        ADD TO CART
+                    </button>
+
+                </div>
+
+
+                <button
+                    class="buy-now"
+                    id="buyNowButton"
+                    type="button"
+                >
+                    BUY NOW
+                </button>
+
+
+                <!-- META -->
+
+                <div class="product-meta">
+
+
+                    <div class="meta-item">
+
+                        <span class="meta-title">
+                            Delivery
+                        </span>
+
+                        <span class="meta-text">
+                            Available locations shown at checkout
+                        </span>
+
+                    </div>
+
+
+                    <div class="meta-item">
+
+                        <span class="meta-title">
+                            Payment
+                        </span>
+
+                        <span class="meta-text">
+                            Available payment methods
+                        </span>
+
+                    </div>
+
+
+                    <div class="meta-item">
+
+                        <span class="meta-title">
+                            Returns
+                        </span>
+
+                        <span class="meta-text">
+                            Subject to seller return policy
+                        </span>
+
+                    </div>
+
+
+                    <div class="meta-item">
+
+                        <span class="meta-title">
+                            Seller
+                        </span>
+
+                        <span class="meta-text">
+                            Verified marketplace seller
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SELLER -->
+
+                <div class="seller-box">
+
+                    <div class="seller-label">
+                        Sold by
+                    </div>
+
+
+                    <div class="seller-content">
+
+                        <div class="seller-info">
+
+                            <div
+                                class="seller-avatar"
+                                id="sellerAvatar"
+                            >
+                                S
+                            </div>
+
+                            <div>
+
+                                <div
+                                    class="seller-name"
+                                    id="sellerName"
+                                >
+                                    Seller
+                                </div>
+
+                                <div class="seller-status">
+                                    Marketplace seller
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            class="seller-view"
+                            id="sellerButton"
+                            type="button"
+                        >
+                            VIEW STORE
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             DETAILS
+        ================================================= -->
+
+        <section class="details-section">
+
+            <h2 class="details-heading">
+                Product details
+            </h2>
+
+
+            <div class="details-grid">
+
+
+                <div
+                    class="description"
+                    id="fullDescription"
+                >
+                    Product information will appear here once
+                    the product is loaded from the Kemet marketplace.
+                </div>
+
+
+                <div
+                    class="specifications"
+                    id="specifications"
+                >
+
+                    <div class="spec-row">
+
+                        <span>
+                            Category
+                        </span>
+
+                        <span id="specCategory">
+                            —
+                        </span>
+
+                    </div>
+
+
+                    <div class="spec-row">
+
+                        <span>
+                            Availability
+                        </span>
+
+                        <span id="specStock">
+                            —
+                        </span>
+
+                    </div>
+
+
+                    <div class="spec-row">
+
+                        <span>
+                            Seller
+                        </span>
+
+                        <span id="specSeller">
+                            —
+                        </span>
+
+                    </div>
+
+
+                    <div class="spec-row">
+
+                        <span>
+                            Product ID
+                        </span>
+
+                        <span id="specId">
+                            —
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RELATED PRODUCTS
+        ================================================= -->
+
+        <section class="related-section">
+
+            <div class="related-header">
+
+                <div>
+
+                    <h2>
+                        You may also like
+                    </h2>
+
+                    <p>
+                        More products from Kemet
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="related-grid"
+                id="relatedGrid"
+            >
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         TOAST
+    ===================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <div class="toast-icon">
+            ✓
+        </div>
+
+        <div>
+
+            <strong id="toastTitle">
+                Added
+            </strong>
+
+            <span id="toastMessage">
+                Product added successfully.
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script src="script.js"></script>
+
+
+    <script>
+
+        /* =================================================
+           VARIABLES
+        ================================================= */
+
+        let product = null;
+
+        let quantity = 1;
+
+        let selectedOption = null;
+
+
+        /* =================================================
+           GET PRODUCT ID
+        ================================================= */
+
+        const urlParams =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const productId =
+            urlParams.get("id");
+
+
+        /* =================================================
+           ELEMENTS
+        ================================================= */
+
+        const loading =
+            document.getElementById(
+                "loading"
+            );
+
+        const mainProductImage =
+            document.getElementById(
+                "mainProductImage"
+            );
+
+        const imagePlaceholder =
+            document.getElementById(
+                "imagePlaceholder"
+            );
+
+        const productTitle =
+            document.getElementById(
+                "productTitle"
+            );
+
+        const productDescription =
+            document.getElementById(
+                "productDescription"
+            );
+
+        const productPrice =
+            document.getElementById(
+                "productPrice"
+            );
+
+        const productCategory =
+            document.getElementById(
+                "productCategory"
+            );
+
+        const breadcrumbName =
+            document.getElementById(
+                "breadcrumbName"
+            );
+
+        const breadcrumbCategory =
+            document.getElementById(
+                "breadcrumbCategory"
+            );
+
+        const quantityValue =
+            document.getElementById(
+                "quantityValue"
+            );
+
+        const cartCount =
+            document.getElementById(
+                "cartCount"
+            );
+
+
+        /* =================================================
+           ESCAPE HTML
+        ================================================= */
+
+        function escapeHtml(
+            value
+        ) {
+
+            if (
+                value === undefined ||
+                value === null
+            ) {
+
+                return "";
+
+            }
+
+            return String(value)
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+
+        }
+
+
+        /* =================================================
+           LOAD PRODUCT
+        ================================================= */
+
+        async function loadProduct() {
+
+            if (!productId) {
+
+                showMissingProduct();
+
+                return;
+
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/products/" +
+                        encodeURIComponent(
+                            productId
+                        )
+                    );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Product not found"
+                    );
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                product =
+                    data.product ||
+                    data;
+
+
+                renderProduct();
+
+                loadRelatedProducts();
+
+            } catch (error) {
+
+                showMissingProduct();
+
+            }
+
+        }
+
+
+        /* =================================================
+           RENDER PRODUCT
+        ================================================= */
+
+        function renderProduct() {
+
+            if (!product) {
+
+                showMissingProduct();
+
+                return;
+
+            }
+
+
+            const name =
+                product.name ||
+                "Untitled product";
+
+
+            const category =
+                product.category ||
+                "Product";
+
+
+            const description =
+                product.description ||
+                "No description available.";
+
+
+            const price =
+                Number(
+                    product.price || 0
+                );
+
+
+            productTitle.textContent =
+                name;
+
+
+            productDescription.textContent =
+                description;
+
+
+            document.getElementById(
+                "fullDescription"
+            ).textContent =
+                description;
+
+
+            productPrice.textContent =
+                price.toLocaleString(
+                    "en-EG"
+                );
+
+
+            productCategory.textContent =
+                category;
+
+
+            breadcrumbCategory.textContent =
+                category;
+
+
+            breadcrumbName.textContent =
+                name;
+
+
+            document.getElementById(
+                "specCategory"
+            ).textContent =
+                category;
+
+
+            document.getElementById(
+                "specId"
+            ).textContent =
+                product.id ||
+                product._id ||
+                productId;
+
+
+            document.getElementById(
+                "specStock"
+            ).textContent =
+                product.stock !== undefined
+                    ? product.stock + " available"
+                    : "Available";
+
+
+            const seller =
+                product.sellerName ||
+                product.seller ||
+                "Marketplace seller";
+
+
+            document.getElementById(
+                "sellerName"
+            ).textContent =
+                seller;
+
+
+            document.getElementById(
+                "specSeller"
+            ).textContent =
+                seller;
+
+
+            document.getElementById(
+                "sellerAvatar"
+            ).textContent =
+                seller
+                    .charAt(0)
+                    .toUpperCase();
+
+
+            const rating =
+                Number(
+                    product.rating || 0
+                );
+
+
+            if (rating > 0) {
+
+                document.getElementById(
+                    "ratingNumber"
+                ).textContent =
+                    rating.toFixed(1);
+
+            }
+
+
+            renderImages();
+
+            renderOptions();
+
+            hideLoading();
+
+        }
+
+
+        /* =================================================
+           RENDER IMAGES
+        ================================================= */
+
+        function renderImages() {
+
+            const thumbnails =
+                document.getElementById(
+                    "thumbnails"
+                );
+
+
+            thumbnails.innerHTML = "";
+
+
+            let images = [];
+
+
+            if (
+                Array.isArray(
+                    product.images
+                )
+            ) {
+
+                images =
+                    product.images.filter(
+                        Boolean
+                    );
+
+            }
+
+
+            if (
+                product.image &&
+                !images.includes(
+                    product.image
+                )
+            ) {
+
+                images.unshift(
+                    product.image
+                );
+
+            }
+
+
+            if (
+                product.imageUrl &&
+                !images.includes(
+                    product.imageUrl
+                )
+            ) {
+
+                images.unshift(
+                    product.imageUrl
+                );
+
+            }
+
+
+            if (
+                images.length === 0
+            ) {
+
+                imagePlaceholder.style.display =
+                    "flex";
+
+                mainProductImage.style.display =
+                    "none";
+
+                return;
+
+            }
+
+
+            imagePlaceholder.style.display =
+                "none";
+
+
+            mainProductImage.style.display =
+                "block";
+
+
+            setMainImage(
+                images[0]
+            );
+
+
+            images.forEach(
+                function (
+                    image,
+                    index
+                ) {
+
+                    const button =
+                        document.createElement(
+                            "button"
+                        );
+
+
+                    button.className =
+                        "thumbnail" +
+                        (
+                            index === 0
+                                ? " active"
+                                : ""
+                        );
+
+
+                    button.type =
+                        "button";
+
+
+                    button.innerHTML =
+                        `
+                        <img
+                            src="${escapeHtml(image)}"
+                            alt="Product image ${index + 1}"
+                        >
+                        `;
+
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            document
+                                .querySelectorAll(
+                                    ".thumbnail"
+                                )
+                                .forEach(
+                                    function (
+                                        item
+                                    ) {
+
+                                        item.classList.remove(
+                                            "active"
+                                        );
+
+                                    }
+                                );
+
+
+                            button.classList.add(
+                                "active"
+                            );
+
+
+                            setMainImage(
+                                image
+                            );
+
+                        }
+                    );
+
+
+                    thumbnails.appendChild(
+                        button
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =================================================
+           MAIN IMAGE
+        ================================================= */
+
+        function setMainImage(
+            image
+        ) {
+
+            mainProductImage.src =
+                image;
+
+
+            mainProductImage.alt =
+                product.name ||
+                "Product";
+
+        }
+
+
+        /* =================================================
+           OPTIONS
+        ================================================= */
+
+        function renderOptions() {
+
+            const sizeSection =
+                document.getElementById(
+                    "sizeSection"
+                );
+
+
+            const optionList =
+                document.getElementById(
+                    "optionList"
+                );
+
+
+            const options =
+                product.sizes ||
+                product.options ||
+                product.variants;
+
+
+            if (
+                !Array.isArray(
+                    options
+                ) ||
+                options.length === 0
+            ) {
+
+                sizeSection.style.display =
+                    "none";
+
+                return;
+
+            }
+
+
+            sizeSection.style.display =
+                "block";
+
+
+            optionList.innerHTML = "";
+
+
+            options.forEach(
+                function (
+                    option,
+                    index
+                ) {
+
+                    const button =
+                        document.createElement(
+                            "button"
+                        );
+
+
+                    button.type =
+                        "button";
+
+
+                    button.className =
+                        "option" +
+                        (
+                            index === 0
+                                ? " active"
+                                : ""
+                        );
+
+
+                    button.textContent =
+                        typeof option ===
+                        "object"
+                            ? option.name
+                            : option;
+
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            document
+                                .querySelectorAll(
+                                    ".option"
+                                )
+                                .forEach(
+                                    function (
+                                        item
+                                    ) {
+
+                                        item.classList.remove(
+                                            "active"
+                                        );
+
+                                    }
+                                );
+
+
+                            button.classList.add(
+                                "active"
+                            );
+
+
+                            selectedOption =
+                                option;
+
+                        }
+                    );
+
+
+                    optionList.appendChild(
+                        button
+                    );
+
+                }
+            );
+
+
+            selectedOption =
+                options[0];
+
+        }
+
+
+        /* =================================================
+           QUANTITY
+        ================================================= */
+
+        document
+            .getElementById(
+                "increaseQuantity"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    const stock =
+                        Number(
+                            product &&
+                            product.stock
+                                ? product.stock
+                                : 999
+                        );
+
+
+                    if (
+                        quantity <
+                        stock
+                    ) {
+
+                        quantity++;
+
+                        updateQuantity();
+
+                    }
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "decreaseQuantity"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        quantity > 1
+                    ) {
+
+                        quantity--;
+
+                        updateQuantity();
+
+                    }
+
+                }
+            );
+
+
+        function updateQuantity() {
+
+            quantityValue.textContent =
+                quantity;
+
+        }
+
+
+        /* =================================================
+           CART
+        ================================================= */
+
+        function addToCart() {
+
+            if (!product) {
+
+                return;
+
+            }
+
+
+            let cart = [];
+
+
+            try {
+
+                cart =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "kemet_cart"
+                        )
+                    ) || [];
+
+            } catch (error) {
+
+                cart = [];
+
+            }
+
+
+            const id =
+                product.id ||
+                product._id ||
+                productId;
+
+
+            const existing =
+                cart.find(
+                    function (
+                        item
+                    ) {
+
+                        return item.id === id;
+
+                    }
+                );
+
+
+            if (existing) {
+
+                existing.quantity =
+                    Number(
+                        existing.quantity || 0
+                    ) + quantity;
+
+            } else {
+
+                cart.push({
+
+                    id: id,
+
+                    name:
+                        product.name,
+
+                    price:
+                        Number(
+                            product.price || 0
+                        ),
+
+                    image:
+                        product.image ||
+                        product.imageUrl ||
+                        "",
+
+                    quantity:
+                        quantity,
+
+                    option:
+                        selectedOption || null
+
+                });
+
+            }
+
+
+            localStorage.setItem(
+                "kemet_cart",
+                JSON.stringify(
+                    cart
+                )
+            );
+
+
+            updateCartCount();
+
+
+            showToast(
+                "Added to cart",
+                quantity +
+                " item(s) added successfully."
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "addCartButton"
+            )
+            .addEventListener(
+                "click",
+                addToCart
+            );
+
+
+        /* =================================================
+           BUY NOW
+        ================================================= */
+
+        document
+            .getElementById(
+                "buyNowButton"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    addToCart();
+
+                    setTimeout(
+                        function () {
+
+                            window.location.href =
+                                "checkout.html";
+
+                        },
+                        250
+                    );
+
+                }
+            );
+
+
+        /* =================================================
+           CART COUNT
+        ================================================= */
+
+        function updateCartCount() {
+
+            let cart = [];
+
+
+            try {
+
+                cart =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "kemet_cart"
+                        )
+                    ) || [];
+
+            } catch (error) {
+
+                cart = [];
+
+            }
+
+
+            const total =
+                cart.reduce(
+                    function (
+                        sum,
+                        item
+                    ) {
+
+                        return sum +
+                            Number(
+                                item.quantity || 0
+                            );
+
+                    },
+                    0
+                );
+
+
+            cartCount.textContent =
+                total > 99
+                    ? "99+"
+                    : total;
+
+        }
+
+
+        /* =================================================
+           RELATED PRODUCTS
+        ================================================= */
+
+        async function loadRelatedProducts() {
+
+            const relatedGrid =
+                document.getElementById(
+                    "relatedGrid"
+                );
+
+
+            relatedGrid.innerHTML = "";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/products?category=" +
+                        encodeURIComponent(
+                            product.category || ""
+                        )
+                    );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Related products unavailable"
+                    );
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                const list =
+                    Array.isArray(data)
+                        ? data
+                        : data.products || [];
+
+
+                const related =
+                    list
+                        .filter(
+                            function (
+                                item
+                            ) {
+
+                                return String(
+                                    item.id ||
+                                    item._id
+                                ) !==
+                                String(
+                                    productId
+                                );
+
+                            }
+                        )
+                        .slice(
+                            0,
+                            4
+                        );
+
+
+                if (
+                    related.length === 0
+                ) {
+
+                    return;
+
+                }
+
+
+                related.forEach(
+                    function (
+                        item
+                    ) {
+
+                        const card =
+                            document.createElement(
+                                "a"
+                            );
+
+
+                        card.className =
+                            "related-card";
+
+
+                        card.href =
+                            "product.html?id=" +
+                            encodeURIComponent(
+                                item.id ||
+                                item._id
+                            );
+
+
+                        const image =
+                            item.image ||
+                            item.imageUrl ||
+                            "";
+
+
+                        card.innerHTML =
+                            `
+
+                            <div class="related-image">
+
+                                ${
+                                    image
+
+                                    ?
+
+                                    `
+                                    <img
+                                        src="${escapeHtml(image)}"
+                                        alt="${escapeHtml(item.name || "Product")}"
+                                        style="
+                                            width:100%;
+                                            height:100%;
+                                            object-fit:cover;
+                                        "
+                                    >
+                                    `
+
+                                    :
+
+                                    `K`
+                                }
+
+                            </div>
+
+                            <div class="related-info">
+
+                                <small>
+                                    ${escapeHtml(item.category || "PRODUCT")}
+                                </small>
+
+                                <h3>
+                                    ${escapeHtml(item.name || "Product")}
+                                </h3>
+
+                                <div class="related-price">
+                                    ${Number(item.price || 0).toLocaleString("en-EG")}
+                                    EGP
+                                </div>
+
+                            </div>
+
+                            `;
+
+
+                        relatedGrid.appendChild(
+                            card
+                        );
+
+                    }
+                );
+
+
+            } catch (error) {
+
+                relatedGrid.innerHTML = "";
+
+            }
+
+        }
+
+
+        /* =================================================
+           SELLER
+        ================================================= */
+
+        document
+            .getElementById(
+                "sellerButton"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        product &&
+                        product.sellerId
+                    ) {
+
+                        window.location.href =
+                            "seller.html?id=" +
+                            encodeURIComponent(
+                                product.sellerId
+                            );
+
+                    } else {
+
+                        showToast(
+                            "Seller store",
+                            "Seller information will be available through the marketplace."
+                        );
+
+                    }
+
+                }
+            );
+
+
+        /* =================================================
+           SEARCH
+        ================================================= */
+
+        document
+            .getElementById(
+                "searchButton"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    const value =
+                        document
+                            .getElementById(
+                                "searchInput"
+                            )
+                            .value
+                            .trim();
+
+
+                    if (value) {
+
+                        window.location.href =
+                            "shop.html?search=" +
+                            encodeURIComponent(
+                                value
+                            );
+
+                    }
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "searchInput"
+            )
+            .addEventListener(
+                "keydown",
+                function (
+                    event
+                ) {
+
+                    if (
+                        event.key ===
+                        "Enter"
+                    ) {
+
+                        document
+                            .getElementById(
+                                "searchButton"
+                            )
+                            .click();
+
+                    }
+
+                }
+            );
+
+
+        /* =================================================
+           ZOOM
+        ================================================= */
+
+        document
+            .getElementById(
+                "zoomButton"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        !mainProductImage.src
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    window.open(
+                        mainProductImage.src,
+                        "_blank"
+                    );
+
+                }
+            );
+
+
+        /* =================================================
+           TOAST
+        ================================================= */
+
+        let toastTimer;
+
+
+        function showToast(
+            title,
+            message
+        ) {
+
+            const toast =
+                document.getElementById(
+                    "toast"
+                );
+
+
+            document.getElementById(
+                "toastTitle"
+            ).textContent =
+                title;
+
+
+            document.getElementById(
+                "toastMessage"
+            ).textContent =
+                message;
+
+
+            toast.classList.add(
+                "show"
+            );
+
+
+            clearTimeout(
+                toastTimer
+            );
+
+
+            toastTimer =
+                setTimeout(
+                    function () {
+
+                        toast.classList.remove(
+                            "show"
+                        );
+
+                    },
+                    3000
+                );
+
+        }
+
+
+        /* =================================================
+           MISSING PRODUCT
+        ================================================= */
+
+        function showMissingProduct() {
+
+            productTitle.textContent =
+                "Product unavailable";
+
+
+            productDescription.textContent =
+                "This product could not be found or is no longer available.";
+
+
+            productPrice.textContent =
+                "—";
+
+
+            document.getElementById(
+                "fullDescription"
+            ).textContent =
+                "The product may have been removed by the seller or the link may be invalid.";
+
+
+            hideLoading();
+
+        }
+
+
+        /* =================================================
+           LOADING
+        ================================================= */
+
+        function hideLoading() {
+
+            setTimeout(
+                function () {
+
+                    loading.classList.add(
+                        "hidden"
+                    );
+
+                },
+                250
+            );
+
+        }
+
+
+        /* =================================================
+           START
+        ================================================= */
+
+        updateCartCount();
+
+        loadProduct();
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kemet | Admin Center</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+            color: #182230;
+            min-height: 100vh;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==============================
+           TOP BAR
+        ============================== */
+
+        .topbar {
+            height: 72px;
+            background: #ffffff;
+            border-bottom: 1px solid #e6e9ee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #101722, #273447);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d8aa55;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand-name {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand-name span {
+            color: #c4953d;
+        }
+
+        .admin-title {
+            font-size: 12px;
+            color: #8b94a2;
+            border-left: 1px solid #ddd;
+            padding-left: 14px;
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .store-link {
+            background: #f4f5f7;
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .store-link:hover {
+            background: #e8ebef;
+        }
+
+        .bell {
+            width: 41px;
+            height: 41px;
+            background: white;
+            border: 1px solid #e5e8ed;
+            border-radius: 11px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .bell-dot {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #c7973e;
+            top: 8px;
+            right: 8px;
+        }
+
+        .avatar {
+            width: 41px;
+            height: 41px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #cda04d, #966b24);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* ==============================
+           LAYOUT
+        ============================== */
+
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 72px);
+        }
+
+        /* ==============================
+           SIDEBAR
+        ============================== */
+
+        .sidebar {
+            width: 255px;
+            background: #101722;
+            color: white;
+            padding: 27px 16px;
+            flex-shrink: 0;
+        }
+
+        .menu-label {
+            color: #707b8c;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 5px 13px 13px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .menu-button {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #aab3c0;
+            padding: 13px 14px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .menu-button:hover {
+            background: #1b2636;
+            color: white;
+        }
+
+        .menu-button.active {
+            background: linear-gradient(90deg, #c89a45, #a87629);
+            color: white;
+            box-shadow: 0 7px 20px rgba(195, 144, 50, 0.18);
+        }
+
+        .menu-icon {
+            width: 25px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .security-card {
+            margin-top: 65px;
+            padding: 17px;
+            border-radius: 14px;
+            background: #182231;
+            border: 1px solid #263142;
+        }
+
+        .security-card strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .security-card p {
+            font-size: 10px;
+            color: #7e8999;
+            line-height: 1.6;
+        }
+
+        .security-status {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #59b87e;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .security-status span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4cb878;
+        }
+
+        /* ==============================
+           MAIN
+        ============================== */
+
+        .main {
+            flex: 1;
+            padding: 34px;
+            min-width: 0;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 26px;
+            gap: 20px;
+        }
+
+        .heading h1 {
+            font-size: 29px;
+            margin-bottom: 7px;
+        }
+
+        .heading p {
+            font-size: 13px;
+            color: #7d8796;
+        }
+
+        .admin-status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: #edf8f1;
+            color: #278451;
+            padding: 9px 13px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .admin-status span {
+            width: 7px;
+            height: 7px;
+            background: #3eaa6c;
+            border-radius: 50%;
+        }
+
+        /* ==============================
+           STAT CARDS
+        ============================== */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid #e7eaf0;
+            border-radius: 16px;
+            padding: 20px;
+            transition: 0.2s;
+        }
+
+        .stat:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 13px 30px rgba(20, 30, 45, 0.07);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-label {
+            color: #818b99;
+            font-size: 11px;
+        }
+
+        .stat-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            background: #f7f1e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a9782c;
+        }
+
+        .stat-value {
+            font-size: 25px;
+            font-weight: 800;
+            margin-top: 13px;
+        }
+
+        .stat-info {
+            color: #3c9c69;
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        /* ==============================
+           DASHBOARD GRID
+        ============================== */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.8fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e7eaf0;
+            border-radius: 17px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px 22px;
+            border-bottom: 1px solid #edf0f4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header h2 {
+            font-size: 16px;
+        }
+
+        .card-header p {
+            color: #87909d;
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .view-all {
+            border: none;
+            background: #f5f6f8;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 10px;
+            font-weight: bold;
+            color: #687281;
+        }
+
+        /* ==============================
+           TABLE
+        ============================== */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #fafbfc;
+            color: #89929f;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: left;
+            padding: 13px 18px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 18px;
+            border-top: 1px solid #eef0f3;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .seller {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .seller-image {
+            width: 31px;
+            height: 31px;
+            border-radius: 9px;
+            background: #eee9df;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #98712f;
+            font-weight: bold;
+        }
+
+        .seller-name {
+            font-weight: bold;
+        }
+
+        .seller-email {
+            color: #939ba7;
+            font-size: 9px;
+            margin-top: 3px;
+        }
+
+        .badge {
+            padding: 5px 8px;
+            border-radius: 15px;
+            font-size: 9px;
+            font-weight: bold;
+        }
+
+        .badge.pending {
+            color: #9b732b;
+            background: #fff5df;
+        }
+
+        .badge.active {
+            color: #2a8958;
+            background: #eaf7ef;
+        }
+
+        .badge.blocked {
+            color: #b04a4a;
+            background: #fceeee;
+        }
+
+        .action {
+            border: 1px solid #e2e6eb;
+            background: white;
+            padding: 6px 9px;
+            border-radius: 7px;
+            font-size: 9px;
+        }
+
+        .action:hover {
+            border-color: #c79840;
+        }
+
+        /* ==============================
+           QUICK ACTIONS
+        ============================== */
+
+        .quick-actions {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
+        }
+
+        .quick-button {
+            border: 1px solid #e5e8ed;
+            background: #fbfcfd;
+            border-radius: 12px;
+            padding: 17px 12px;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .quick-button:hover {
+            border-color: #c99a43;
+            background: #fffdf8;
+            transform: translateY(-2px);
+        }
+
+        .quick-icon {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .quick-button strong {
+            display: block;
+            font-size: 11px;
+        }
+
+        .quick-button span {
+            color: #89929e;
+            font-size: 9px;
+            display: block;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        /* ==============================
+           PLATFORM HEALTH
+        ============================== */
+
+        .health {
+            padding: 20px;
+        }
+
+        .health-item {
+            margin-bottom: 18px;
+        }
+
+        .health-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .health-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            margin-bottom: 7px;
+        }
+
+        .health-top span:last-child {
+            color: #75808e;
+        }
+
+        .progress {
+            height: 6px;
+            border-radius: 10px;
+            background: #edf0f3;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #c79842, #a8762b);
+        }
+
+        /* ==============================
+           ACTIVITY
+        ============================== */
+
+        .activity {
+            margin-top: 20px;
+        }
+
+        .activity-list {
+            padding: 5px 20px 20px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #eef0f3;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 31px;
+            height: 31px;
+            border-radius: 9px;
+            background: #f7f1e7;
+            color: #a9792d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .activity-text {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .activity-text strong {
+            color: #26303d;
+        }
+
+        .activity-time {
+            display: block;
+            color: #9aa2ad;
+            font-size: 8px;
+            margin-top: 3px;
+        }
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+
+        @media (max-width: 1150px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 850px) {
+
+            .sidebar {
+                width: 75px;
+                padding: 22px 9px;
+            }
+
+            .menu-label,
+            .menu-button span:not(.menu-icon),
+            .security-card {
+                display: none;
+            }
+
+            .menu-button {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .main {
+                padding: 23px;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .topbar {
+                height: 65px;
+                padding: 0 15px;
+            }
+
+            .brand-name {
+                font-size: 18px;
+            }
+
+            .admin-title {
+                display: none;
+            }
+
+            .store-link {
+                display: none;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .layout {
+                min-height: calc(100vh - 65px);
+            }
+
+            .main {
+                padding: 16px;
+            }
+
+            .heading {
+                flex-direction: column;
+            }
+
+            .heading h1 {
+                font-size: 24px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 9px;
+            }
+
+            .stat {
+                padding: 15px;
+            }
+
+            .stat-value {
+                font-size: 21px;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+    <!-- ==========================================
+         TOP BAR
+    =========================================== -->
+
+    <header class="topbar">
+
+        <a href="index.html" class="brand">
+
+            <div class="logo">
+                K
+            </div>
+
+            <div class="brand-name">
+                K<span>EMET</span>
+            </div>
+
+            <div class="admin-title">
+                Administration Center
+            </div>
+
+        </a>
+
+
+        <div class="top-right">
+
+            <a
+                href="shop.html"
+                class="store-link"
+            >
+                View Store
+            </a>
+
+            <button
+                type="button"
+                class="header-action language-action"
+                id="languageButton"
+                aria-label="Change language">
+
+                <span>EN</span>
+
+            </button>
+
+            <button class="bell">
+                🔔
+                <span class="bell-dot"></span>
+            </button>
+
+            <div class="avatar">
+                A
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="layout">
+
+
+        <!-- ==========================================
+             SIDEBAR
+        =========================================== -->
+
+        <aside class="sidebar">
+
+            <div class="menu-label">
+                Administration
+            </div>
+
+
+            <nav class="menu">
+
+                <button
+                    class="menu-button active"
+                    onclick="showSection('dashboard')"
+                >
+                    <span class="menu-icon">▦</span>
+                    <span>Dashboard</span>
+                </button>
+
+
+                <button
+                    class="menu-button"
+                    onclick="showSection('products')"
+                >
+                    <span class="menu-icon">◈</span>
+                    <span>Products</span>
+                </button>
+
+
+                <button
+                    class="menu-button"
+                    onclick="showSection('sellers')"
+                >
+                    <span class="menu-icon">♙</span>
+                    <span>Sellers</span>
+                </button>
+
+
+                <button
+                    class="menu-button"
+                    onclick="showSection('customers')"
+                >
+                    <span class="menu-icon">♧</span>
+                    <span>Customers</span>
+                </button>
+
+
+                <button
+                    class="menu-button"
+                    onclick="showSection('orders')"
+                >
+                    <span class="menu-icon">▣</span>
+                    <span>Orders</span>
+                </button>
+
+
+                <button
+                    class="menu-button"
+                    onclick="showSection('payments')"
+                >
+                    <span class="menu-icon">E£</span>
+                    <span>Payments</span>
+                </button>
+
+
+                <button
+                    class="menu-button"
+                    onclick="showSection('settings')"
+                >
+                    <span class="menu-icon">⚙</span>
+                    <span>Settings</span>
+                </button>
+
+            </nav>
+
+
+            <div class="security-card">
+
+                <strong>
+                    Platform Security
+                </strong>
+
+                <p>
+                    Kemet administration tools
+                    are protected by authenticated
+                    administrator access.
+                </p>
+
+                <div class="security-status">
+                    <span></span>
+                    System Operational
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ==========================================
+             MAIN
+        =========================================== -->
+
+        <main class="main">
+
+
+            <section class="heading">
+
+                <div>
+
+                    <h1>
+                        Admin Dashboard
+                    </h1>
+
+                    <p>
+                        Monitor and manage the Kemet marketplace.
+                    </p>
+
+                </div>
+
+
+                <div class="admin-status">
+
+                    <span></span>
+
+                    All systems operational
+
+                </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 STATISTICS
+            =========================================== -->
+
+            <section class="stats">
+
+                <div class="stat">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+                            Customers
+                        </span>
+
+                        <div class="stat-icon">
+                            ♧
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value" data-stat="customers">
+                        0
+                    </div>
+
+                    <div class="stat-info" data-stat-info="customers">
+                        Waiting for registrations
+                    </div>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+                            Sellers
+                        </span>
+
+                        <div class="stat-icon">
+                            ♙
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value" data-stat="sellers">
+                        0
+                    </div>
+
+                    <div class="stat-info" data-stat-info="sellers">
+                        No sellers yet
+                    </div>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+                            Products
+                        </span>
+
+                        <div class="stat-icon">
+                            ◈
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value" data-stat="products">
+                        0
+                    </div>
+
+                    <div class="stat-info" data-stat-info="products">
+                        Marketplace is ready
+                    </div>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <div class="stat-header">
+
+                        <span class="stat-label">
+                            Orders
+                        </span>
+
+                        <div class="stat-icon">
+                            ▣
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value" data-stat="orders">
+                        0
+                    </div>
+
+                    <div class="stat-info" data-stat-info="orders">
+                        No orders yet
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 DASHBOARD GRID
+            =========================================== -->
+
+            <section class="dashboard-grid">
+
+
+                <!-- ======================================
+                     SELLERS TABLE
+                ======================================= -->
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>
+                                Recent Sellers
+                            </h2>
+
+                            <p>
+                                Latest seller activity on Kemet.
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="view-all"
+                            onclick="showSection('sellers')"
+                        >
+                            View All
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        SELLER
+                                    </th>
+
+                                    <th>
+                                        STATUS
+                                    </th>
+
+                                    <th>
+                                        PRODUCTS
+                                    </th>
+
+                                    <th>
+                                        ACTION
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="sellerTable">
+
+                                <tr>
+
+                                    <td colspan="4"
+                                        style="text-align:center;padding:35px;color:#929aa5;">
+
+                                        No sellers registered yet.
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ======================================
+                     QUICK ACTIONS
+                ======================================= -->
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>
+                                Quick Actions
+                            </h2>
+
+                            <p>
+                                Common administration tasks.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="quick-actions">
+
+
+                        <button
+                            class="quick-button"
+                            onclick="showSection('products')"
+                        >
+
+                            <div class="quick-icon">
+                                ◈
+                            </div>
+
+                            <strong>
+                                Manage Products
+                            </strong>
+
+                            <span>
+                                Review and manage marketplace products.
+                            </span>
+
+                        </button>
+
+
+                        <button
+                            class="quick-button"
+                            onclick="showSection('sellers')"
+                        >
+
+                            <div class="quick-icon">
+                                ♙
+                            </div>
+
+                            <strong>
+                                Manage Sellers
+                            </strong>
+
+                            <span>
+                                Review seller accounts and activity.
+                            </span>
+
+                        </button>
+
+
+                        <button
+                            class="quick-button"
+                            onclick="showSection('orders')"
+                        >
+
+                            <div class="quick-icon">
+                                ▣
+                            </div>
+
+                            <strong>
+                                View Orders
+                            </strong>
+
+                            <span>
+                                Monitor marketplace orders.
+                            </span>
+
+                        </button>
+
+
+                        <button
+                            class="quick-button"
+                            onclick="showSection('payments')"
+                        >
+
+                            <div class="quick-icon">
+                                E£
+                            </div>
+
+                            <strong>
+                                Payments
+                            </strong>
+
+                            <span>
+                                Review payment activity.
+                            </span>
+
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- ==========================================
+                 PLATFORM HEALTH
+            =========================================== -->
+
+            <section class="card activity">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Platform Overview
+                        </h2>
+
+                        <p>
+                            Current marketplace status.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="health">
+
+                    <div class="health-item">
+
+                        <div class="health-top">
+
+                            <span>
+                                Marketplace Availability
+                            </span>
+
+                            <span>
+                                100%
+                            </span>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div
+                                class="progress-bar"
+                                style="width:100%;"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="health-item">
+
+                        <div class="health-top">
+
+                            <span>
+                                Product Catalog
+                            </span>
+
+                            <span>
+                                Ready
+                            </span>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div
+                                class="progress-bar"
+                                style="width:100%;"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="health-item">
+
+                        <div class="health-top">
+
+                            <span>
+                                Seller System
+                            </span>
+
+                            <span>
+                                Ready
+                            </span>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div
+                                class="progress-bar"
+                                style="width:100%;"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 ACTIVITY
+            =========================================== -->
+
+            <section class="card activity">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Recent Activity
+                        </h2>
+
+                        <p>
+                            Latest events across Kemet.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="activity-list">
+
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            ✓
+                        </div>
+
+                        <div class="activity-text">
+
+                            <strong>
+                                Kemet marketplace initialized
+                            </strong>
+
+                            <span class="activity-time">
+                                System ready
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            ♙
+                        </div>
+
+                        <div class="activity-text">
+
+                            <strong>
+                                Seller system is ready
+                            </strong>
+
+                            <span class="activity-time">
+                                Waiting for seller registration
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="activity-item">
+
+                        <div class="activity-icon">
+                            ◈
+                        </div>
+
+                        <div class="activity-text">
+
+                            <strong>
+                                Product catalog is ready
+                            </strong>
+
+                            <span class="activity-time">
+                                Waiting for first product
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+
+    <script>
+
+        /* ==========================================
+           ADMIN NAVIGATION
+        ========================================== */
+
+        function showSection(section) {
+
+            const buttons =
+                document.querySelectorAll(".menu-button");
+
+            buttons.forEach(function(button) {
+
+                button.classList.remove("active");
+
+            });
+
+
+            buttons.forEach(function(button) {
+
+                const text =
+                    button.innerText
+                    .toLowerCase();
+
+                if (text.includes(section)) {
+
+                    button.classList.add("active");
+
+                }
+
+            });
+
+
+            /*
+             * The actual admin sections will later
+             * communicate with the backend API.
+             *
+             * For now we keep navigation ready
+             * without creating fake database data.
+             */
+
+            console.log(
+                "Admin section:",
+                section
+            );
+
+        }
+
+
+        /* ==========================================
+           LOAD ADMIN DATA
+        ========================================== */
+
+        function loadAdminData() {
+
+            fetch("/api/admin/dashboard", { credentials: "include" })
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (data) {
+
+                    if (!data.success) return;
+
+                    Object.keys(data.stats).forEach(function (key) {
+
+                        const valueEl = document.querySelector(
+                            '[data-stat="' + key + '"]'
+                        );
+
+                        if (valueEl) {
+                            valueEl.textContent = data.stats[key];
+                        }
+
+                    });
+
+                    const sellerTable =
+                        document.getElementById("sellerTable");
+
+                    if (sellerTable) {
+
+                        if (data.sellers.length === 0) {
+
+                            sellerTable.innerHTML =
+                                '<tr><td colspan="4">No sellers registered yet.</td></tr>';
+
+                        } else {
+
+                            sellerTable.innerHTML = data.sellers.map(function (seller) {
+
+                                return (
+                                    '<tr>' +
+                                    '<td>' + seller.first_name + ' ' + seller.last_name + '</td>' +
+                                    '<td>Active</td>' +
+                                    '<td>—</td>' +
+                                    '<td>' + seller.email + '</td>' +
+                                    '</tr>'
+                                );
+
+                            }).join("");
+
+                        }
+
+                    }
+
+                })
+                .catch(function (error) {
+
+                    console.error("Could not load admin dashboard:", error);
+
+                });
+
+        }
+
+
+        /* ==========================================
+           START
+        ========================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                loadAdminData();
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>

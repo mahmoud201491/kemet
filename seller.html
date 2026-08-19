@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kemet | Seller Center</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #182230;
+            min-height: 100vh;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================
+           TOP BAR
+        ========================= */
+
+        .top-bar {
+            width: 100%;
+            height: 72px;
+            background: #ffffff;
+            border-bottom: 1px solid #e8ebf0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #111827, #283548);
+            color: #d7a84c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .brand-name {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand-name span {
+            color: #c5963d;
+        }
+
+        .seller-label {
+            color: #7a8494;
+            font-size: 13px;
+            border-left: 1px solid #ddd;
+            padding-left: 14px;
+            margin-left: 4px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .view-store {
+            padding: 11px 18px;
+            border-radius: 11px;
+            background: #f4f5f7;
+            color: #283548;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .view-store:hover {
+            background: #e8ebef;
+            transform: translateY(-1px);
+        }
+
+        .notification {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid #e7eaf0;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            position: relative;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 7px;
+            height: 7px;
+            background: #d7a84c;
+            border-radius: 50%;
+        }
+
+        .seller-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d7a84c, #a87525);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .page {
+            display: flex;
+            min-height: calc(100vh - 72px);
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            width: 255px;
+            background: #111827;
+            color: white;
+            padding: 28px 17px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #7f8999;
+            margin: 5px 13px 14px;
+        }
+
+        .side-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .side-item {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #aeb6c3;
+            padding: 13px 14px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .side-item:hover {
+            background: #1c2636;
+            color: white;
+        }
+
+        .side-item.active {
+            background: linear-gradient(90deg, #d3a34b, #b98229);
+            color: white;
+            box-shadow: 0 7px 20px rgba(196, 146, 55, 0.18);
+        }
+
+        .side-icon {
+            width: 25px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar-bottom {
+            margin-top: 80px;
+            padding: 18px;
+            border-radius: 15px;
+            background: #182232;
+            border: 1px solid #263144;
+        }
+
+        .sidebar-bottom p {
+            font-size: 12px;
+            color: #8e98a8;
+            line-height: 1.6;
+        }
+
+        .sidebar-bottom strong {
+            display: block;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 28px;
+            gap: 20px;
+        }
+
+        .page-heading h1 {
+            font-size: 30px;
+            margin-bottom: 7px;
+            letter-spacing: -0.5px;
+        }
+
+        .page-heading p {
+            color: #7b8595;
+            font-size: 14px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 13px;
+            border-radius: 30px;
+            background: #ecf8f1;
+            color: #258451;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: #36aa69;
+            border-radius: 50%;
+        }
+
+        /* =========================
+           STATISTICS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e8ebf0;
+            border-radius: 17px;
+            padding: 21px;
+            transition: 0.25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(25, 35, 50, 0.07);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-title {
+            font-size: 12px;
+            color: #7c8695;
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #f6f1e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-number {
+            font-size: 25px;
+            font-weight: 800;
+            margin-top: 13px;
+        }
+
+        .stat-change {
+            font-size: 11px;
+            color: #3b9a68;
+            margin-top: 6px;
+        }
+
+        /* =========================
+           CONTENT GRID
+        ========================= */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.8fr);
+            gap: 22px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e8ebf0;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 22px 24px;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .panel-header h2 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .panel-header p {
+            font-size: 12px;
+            color: #858e9c;
+        }
+
+        .form-area {
+            padding: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #343d4a;
+        }
+
+        .required {
+            color: #c58d30;
+        }
+
+        .form-control {
+            width: 100%;
+            border: 1px solid #dfe4eb;
+            border-radius: 11px;
+            padding: 13px 14px;
+            outline: none;
+            color: #202936;
+            background: #fbfcfd;
+            transition: 0.2s;
+            font-size: 13px;
+        }
+
+        .form-control:focus {
+            border-color: #c79842;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(199, 152, 66, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .price-wrapper {
+            position: relative;
+        }
+
+        .price-wrapper .currency {
+            position: absolute;
+            right: 13px;
+            top: 13px;
+            color: #8993a1;
+            font-size: 12px;
+        }
+
+        .price-wrapper input {
+            padding-right: 55px;
+        }
+
+        .markup-box {
+            margin-top: -3px;
+            padding: 13px;
+            border-radius: 11px;
+            background: #fbf7ef;
+            border: 1px solid #eee2ca;
+            font-size: 11px;
+            color: #866728;
+            line-height: 1.6;
+        }
+
+        .image-upload {
+            border: 1.5px dashed #d4dae3;
+            border-radius: 14px;
+            min-height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            transition: 0.25s;
+            background: #fafbfc;
+        }
+
+        .image-upload:hover {
+            border-color: #c69840;
+            background: #fffdf8;
+        }
+
+        .upload-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: #f5efe3;
+            color: #ae7b2d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 20px;
+        }
+
+        .image-upload h3 {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .image-upload p {
+            color: #929aa7;
+            font-size: 11px;
+        }
+
+        .image-upload input {
+            display: none;
+        }
+
+        .upload-button {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 9px 14px;
+            background: white;
+            border: 1px solid #dfe3e9;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .upload-button:hover {
+            border-color: #c79842;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #edf0f4;
+        }
+
+        .cancel-btn {
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1px solid #dfe4ea;
+            background: white;
+            color: #626c7b;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .publish-btn {
+            padding: 12px 22px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #c89a43, #a87525);
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            box-shadow: 0 7px 18px rgba(178, 127, 38, 0.2);
+        }
+
+        .publish-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 23px rgba(178, 127, 38, 0.28);
+        }
+
+        /* =========================
+           PREVIEW
+        ========================= */
+
+        .preview-area {
+            padding: 24px;
+        }
+
+        .preview-card {
+            border: 1px solid #e8ebf0;
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .preview-image {
+            height: 240px;
+            background: linear-gradient(135deg, #f2f3f5, #e8ebef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9aa3af;
+            font-size: 12px;
+            overflow: hidden;
+        }
+
+        .preview-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .preview-info {
+            padding: 17px;
+        }
+
+        .preview-category {
+            font-size: 10px;
+            color: #ae7b2d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .preview-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 7px;
+            min-height: 20px;
+        }
+
+        .preview-description {
+            color: #858e9b;
+            font-size: 11px;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+
+        .preview-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 13px;
+            border-top: 1px solid #edf0f4;
+        }
+
+        .preview-price strong {
+            font-size: 18px;
+        }
+
+        .preview-stock {
+            font-size: 10px;
+            color: #6e7784;
+        }
+
+        .preview-note {
+            margin-top: 18px;
+            padding: 14px;
+            background: #f7f8fa;
+            border-radius: 11px;
+            font-size: 11px;
+            color: #77808d;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1150px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 850px) {
+
+            .sidebar {
+                width: 76px;
+                padding: 22px 10px;
+            }
+
+            .sidebar-title,
+            .side-item span:not(.side-icon),
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .side-item {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .side-icon {
+                font-size: 18px;
+            }
+
+            .main {
+                padding: 24px;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .top-bar {
+                height: 65px;
+                padding: 0 15px;
+            }
+
+            .brand-name {
+                font-size: 18px;
+            }
+
+            .seller-label {
+                display: none;
+            }
+
+            .view-store {
+                display: none;
+            }
+
+            .page {
+                min-height: calc(100vh - 65px);
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                padding: 17px;
+            }
+
+            .page-heading {
+                flex-direction: column;
+                margin-bottom: 20px;
+            }
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-number {
+                font-size: 21px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .form-row .form-group {
+                margin-bottom: 0;
+            }
+
+            .panel-header,
+            .form-area,
+            .preview-area {
+                padding: 18px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .cancel-btn,
+            .publish-btn {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         TOP NAVIGATION
+    ========================= -->
+
+    <header class="top-bar">
+
+        <a href="index.html" class="brand">
+
+            <div class="brand-logo">
+                K
+            </div>
+
+            <div class="brand-name">
+                K<span>EMET</span>
+            </div>
+
+            <div class="seller-label">
+                Seller Center
+            </div>
+
+        </a>
+
+        <div class="top-actions">
+
+            <a href="shop.html" class="view-store">
+                View Store
+            </a>
+
+            <button
+                type="button"
+                class="header-action language-action"
+                id="languageButton"
+                aria-label="Change language">
+
+                <span>EN</span>
+
+            </button>
+
+            <button class="notification">
+                🔔
+                <span class="notification-dot"></span>
+            </button>
+
+            <div class="seller-avatar">
+                S
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="page">
+
+        <!-- =========================
+             SIDEBAR
+        ========================= -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-title">
+                Seller Menu
+            </div>
+
+            <nav class="side-menu">
+
+                <button class="side-item active">
+                    <span class="side-icon">▦</span>
+                    <span>Dashboard</span>
+                </button>
+
+                <button class="side-item" onclick="scrollToProduct()">
+                    <span class="side-icon">＋</span>
+                    <span>Add Product</span>
+                </button>
+
+                <button class="side-item">
+                    <span class="side-icon">□</span>
+                    <span>My Products</span>
+                </button>
+
+                <button class="side-item">
+                    <span class="side-icon">⌁</span>
+                    <span>Orders</span>
+                </button>
+
+                <button class="side-item">
+                    <span class="side-icon">↗</span>
+                    <span>Analytics</span>
+                </button>
+
+                <button class="side-item">
+                    <span class="side-icon">⚙</span>
+                    <span>Settings</span>
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <strong>
+                    Kemet Seller
+                </strong>
+
+                <p>
+                    Manage your products,
+                    orders and store from
+                    one place.
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================= -->
+
+        <main class="main">
+
+            <section class="page-heading">
+
+                <div>
+
+                    <h1>
+                        Seller Dashboard
+                    </h1>
+
+                    <p>
+                        Manage your Kemet store and publish new products.
+                    </p>
+
+                </div>
+
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    Store Active
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 STATISTICS
+            ========================= -->
+
+            <section class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-title">
+                            Total Products
+                        </span>
+
+                        <div class="stat-icon">
+                            ◈
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number">
+                        0
+                    </div>
+
+                    <div class="stat-change">
+                        Ready for your first product
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-title">
+                            Total Orders
+                        </span>
+
+                        <div class="stat-icon">
+                            ◫
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number">
+                        0
+                    </div>
+
+                    <div class="stat-change">
+                        No orders yet
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-title">
+                            Revenue
+                        </span>
+
+                        <div class="stat-icon">
+                            E£
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number">
+                        E£0
+                    </div>
+
+                    <div class="stat-change">
+                        Waiting for sales
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span class="stat-title">
+                            Store Rating
+                        </span>
+
+                        <div class="stat-icon">
+                            ★
+                        </div>
+
+                    </div>
+
+                    <div class="stat-number">
+                        —
+                    </div>
+
+                    <div class="stat-change">
+                        Build your reputation
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 PRODUCT AREA
+            ========================= -->
+
+            <section class="content-grid" id="productSection">
+
+
+                <!-- PRODUCT FORM -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h2>
+                            Add New Product
+                        </h2>
+
+                        <p>
+                            Add complete product information before publishing.
+                        </p>
+
+                    </div>
+
+
+                    <form class="form-area" id="productForm">
+
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Product Name
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="productName"
+                                placeholder="Example: Premium Cotton Oversized T-Shirt"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label class="form-label">
+                                    Category
+                                    <span class="required">*</span>
+                                </label>
+
+                                <select
+                                    class="form-control"
+                                    id="productCategory"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select category
+                                    </option>
+
+                                    <option value="women">
+                                        Women
+                                    </option>
+
+                                    <option value="men">
+                                        Men
+                                    </option>
+
+                                    <option value="kids">
+                                        Kids
+                                    </option>
+
+                                    <option value="babies">
+                                        Babies
+                                    </option>
+
+                                    <option value="bags">
+                                        Bags
+                                    </option>
+
+                                    <option value="beauty">
+                                        Beauty & Health
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label class="form-label">
+                                    Brand
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="productBrand"
+                                    placeholder="Brand name"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label class="form-label">
+                                    Seller Price
+                                    <span class="required">*</span>
+                                </label>
+
+                                <div class="price-wrapper">
+
+                                    <input
+                                        type="number"
+                                        class="form-control"
+                                        id="sellerPrice"
+                                        placeholder="100"
+                                        min="1"
+                                        required
+                                    >
+
+                                    <span class="currency">
+                                        EGP
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label class="form-label">
+                                    Stock Quantity
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    id="stockQuantity"
+                                    placeholder="50"
+                                    min="1"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="markup-box">
+
+                            Kemet automatically calculates the customer price
+                            using the platform markup. For example, if the
+                            seller price is <strong>100 EGP</strong>, the
+                            customer price will be calculated according to
+                            the configured marketplace margin.
+
+                        </div>
+
+
+                        <div class="form-group" style="margin-top:20px;">
+
+                            <label class="form-label">
+                                Product Description
+                                <span class="required">*</span>
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                id="productDescription"
+                                placeholder="Write a clear description of the product, materials, features, size information and anything the customer should know."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+                                Product Image
+                                <span class="required">*</span>
+                            </label>
+
+                            <label class="image-upload">
+
+                                <input
+                                    type="file"
+                                    id="productImage"
+                                    accept="image/*"
+                                >
+
+                                <div>
+
+                                    <div class="upload-icon">
+                                        ↑
+                                    </div>
+
+                                    <h3>
+                                        Upload Product Image
+                                    </h3>
+
+                                    <p>
+                                        JPG, PNG or WEBP
+                                    </p>
+
+                                    <span class="upload-button">
+                                        Choose Image
+                                    </span>
+
+                                </div>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label class="form-label">
+                                    Product Size
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="productSize"
+                                    placeholder="S, M, L, XL"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label class="form-label">
+                                    Product Color
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="productColor"
+                                    placeholder="Black, White..."
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="button"
+                                class="cancel-btn"
+                                onclick="clearProductForm()"
+                            >
+                                Clear
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="publish-btn"
+                            >
+                                Publish Product
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- PRODUCT PREVIEW -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h2>
+                            Live Preview
+                        </h2>
+
+                        <p>
+                            This is how your product can appear to customers.
+                        </p>
+
+                    </div>
+
+
+                    <div class="preview-area">
+
+                        <div class="preview-card">
+
+                            <div
+                                class="preview-image"
+                                id="previewImageBox"
+                            >
+
+                                <span id="previewPlaceholder">
+                                    Product image preview
+                                </span>
+
+                                <img
+                                    id="previewImage"
+                                    alt="Product preview"
+                                >
+
+                            </div>
+
+
+                            <div class="preview-info">
+
+                                <div
+                                    class="preview-category"
+                                    id="previewCategory"
+                                >
+                                    CATEGORY
+                                </div>
+
+                                <div
+                                    class="preview-title"
+                                    id="previewTitle"
+                                >
+                                    Your product name
+                                </div>
+
+                                <div
+                                    class="preview-description"
+                                    id="previewDescription"
+                                >
+                                    Product description will appear here.
+                                </div>
+
+
+                                <div class="preview-price">
+
+                                    <strong id="previewPrice">
+                                        E£0
+                                    </strong>
+
+                                    <span
+                                        class="preview-stock"
+                                        id="previewStock"
+                                    >
+                                        0 in stock
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="preview-note">
+
+                            <strong>
+                                Marketplace pricing
+                            </strong>
+
+                            <br>
+
+                            The seller enters their own base price.
+                            Kemet calculates the customer-facing price
+                            according to the marketplace markup rules.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+
+    <script>
+
+        /* ==========================================
+           ELEMENTS
+        ========================================== */
+
+        const productForm =
+            document.getElementById("productForm");
+
+        const productName =
+            document.getElementById("productName");
+
+        const productCategory =
+            document.getElementById("productCategory");
+
+        const sellerPrice =
+            document.getElementById("sellerPrice");
+
+        const stockQuantity =
+            document.getElementById("stockQuantity");
+
+        const productDescription =
+            document.getElementById("productDescription");
+
+        const productImage =
+            document.getElementById("productImage");
+
+        const productBrand =
+            document.getElementById("productBrand");
+
+        const productSize =
+            document.getElementById("productSize");
+
+        const productColor =
+            document.getElementById("productColor");
+
+
+        const previewTitle =
+            document.getElementById("previewTitle");
+
+        const previewCategory =
+            document.getElementById("previewCategory");
+
+        const previewPrice =
+            document.getElementById("previewPrice");
+
+        const previewStock =
+            document.getElementById("previewStock");
+
+        const previewDescription =
+            document.getElementById("previewDescription");
+
+        const previewImage =
+            document.getElementById("previewImage");
+
+        const previewPlaceholder =
+            document.getElementById("previewPlaceholder");
+
+
+        /* ==========================================
+           CUSTOMER PRICE
+           ==========================================
+
+           Example:
+           Seller = 100
+           Customer = 140
+
+           This is currently represented as a
+           40% marketplace markup.
+
+           Later the backend should calculate this
+           securely instead of trusting browser JS.
+        ========================================== */
+
+        function calculateCustomerPrice(price) {
+
+            const numericPrice = Number(price);
+
+            if (!numericPrice || numericPrice <= 0) {
+                return 0;
+            }
+
+            return numericPrice * 1.40;
+        }
+
+
+        /* ==========================================
+           LIVE PRODUCT PREVIEW
+        ========================================== */
+
+        productName.addEventListener("input", function () {
+
+            if (this.value.trim() === "") {
+
+                previewTitle.textContent =
+                    "Your product name";
+
+            } else {
+
+                previewTitle.textContent =
+                    this.value;
+
+            }
+
+        });
+
+
+        productCategory.addEventListener("change", function () {
+
+            if (this.value === "") {
+
+                previewCategory.textContent =
+                    "CATEGORY";
+
+                return;
+
+            }
+
+            const categoryNames = {
+
+                women: "Women",
+
+                men: "Men",
+
+                kids: "Kids",
+
+                babies: "Babies",
+
+                bags: "Bags",
+
+                beauty: "Beauty & Health"
+
+            };
+
+            previewCategory.textContent =
+                categoryNames[this.value];
+
+        });
+
+
+        sellerPrice.addEventListener("input", function () {
+
+            const customerPrice =
+                calculateCustomerPrice(this.value);
+
+            if (customerPrice === 0) {
+
+                previewPrice.textContent =
+                    "E£0";
+
+                return;
+
+            }
+
+            previewPrice.textContent =
+                "E£" +
+                customerPrice.toFixed(2);
+
+        });
+
+
+        stockQuantity.addEventListener("input", function () {
+
+            const quantity =
+                Number(this.value) || 0;
+
+            previewStock.textContent =
+                quantity + " in stock";
+
+        });
+
+
+        productDescription.addEventListener("input", function () {
+
+            if (this.value.trim() === "") {
+
+                previewDescription.textContent =
+                    "Product description will appear here.";
+
+            } else {
+
+                previewDescription.textContent =
+                    this.value;
+
+            }
+
+        });
+
+
+        /* ==========================================
+           IMAGE PREVIEW
+        ========================================== */
+
+        productImage.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            if (!file.type.startsWith("image/")) {
+
+                alert("Please select a valid image.");
+
+                this.value = "";
+
+                return;
+            }
+
+            const imageURL =
+                URL.createObjectURL(file);
+
+            previewImage.src =
+                imageURL;
+
+            previewImage.style.display =
+                "block";
+
+            previewPlaceholder.style.display =
+                "none";
+
+        });
+
+
+        /* ==========================================
+           FORM SUBMISSION
+        ========================================== */
+
+        productForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+
+            const name =
+                productName.value.trim();
+
+            const category =
+                productCategory.value;
+
+            const price =
+                Number(sellerPrice.value);
+
+            const stock =
+                Number(stockQuantity.value);
+
+            const description =
+                productDescription.value.trim();
+
+
+            if (!name ||
+                !category ||
+                !price ||
+                !stock ||
+                !description) {
+
+                alert(
+                    "Please complete all required product information."
+                );
+
+                return;
+            }
+
+
+            const customerPrice =
+                calculateCustomerPrice(price);
+
+
+            /*
+             * Temporary local structure.
+             *
+             * When the real backend is connected,
+             * this object will be sent to the server
+             * through an authenticated API request.
+             */
+
+            const product = {
+
+                id:
+                    "kemet-" +
+                    Date.now(),
+
+                name:
+                    name,
+
+                category:
+                    category,
+
+                brand:
+                    productBrand.value.trim(),
+
+                sellerPrice:
+                    price,
+
+                customerPrice:
+                    customerPrice,
+
+                stock:
+                    stock,
+
+                description:
+                    description,
+
+                size:
+                    productSize.value.trim(),
+
+                color:
+                    productColor.value.trim(),
+
+                createdAt:
+                    new Date().toISOString(),
+
+                status:
+                    "pending"
+
+            };
+
+
+            console.log(
+                "Product ready for backend:",
+                product
+            );
+
+
+            alert(
+                "Product information is ready to be published."
+            );
+
+        });
+
+
+        /* ==========================================
+           CLEAR FORM
+        ========================================== */
+
+        function clearProductForm() {
+
+            productForm.reset();
+
+            previewTitle.textContent =
+                "Your product name";
+
+            previewCategory.textContent =
+                "CATEGORY";
+
+            previewPrice.textContent =
+                "E£0";
+
+            previewStock.textContent =
+                "0 in stock";
+
+            previewDescription.textContent =
+                "Product description will appear here.";
+
+            previewImage.style.display =
+                "none";
+
+            previewImage.src =
+                "";
+
+            previewPlaceholder.style.display =
+                "block";
+
+        }
+
+
+        /* ==========================================
+           SIDEBAR SCROLL
+        ========================================== */
+
+        function scrollToProduct() {
+
+            const section =
+                document.getElementById("productSection");
+
+            section.scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

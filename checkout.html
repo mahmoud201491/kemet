@@ -1,0 +1,4505 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="KEMET secure checkout"
+    >
+
+    <title>KEMET | Checkout</title>
+
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        :root {
+
+            --black: #070707;
+            --black-2: #0d0d0c;
+            --black-3: #141412;
+
+            --gold: #c6a15b;
+            --gold-light: #e5c982;
+            --gold-dark: #765b30;
+
+            --white: #f4f0e7;
+            --soft-white: #cfc9bd;
+
+            --gray: #817b71;
+            --gray-dark: #57534d;
+
+            --border: rgba(255,255,255,0.08);
+
+            --gold-border:
+                rgba(198,161,91,0.28);
+
+            --danger: #d26d67;
+
+            --success: #9aa96d;
+
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+
+                radial-gradient(
+                    circle at 85% 0%,
+                    rgba(198,161,91,0.08),
+                    transparent 32%
+                ),
+
+                radial-gradient(
+                    circle at 5% 80%,
+                    rgba(198,161,91,0.035),
+                    transparent 30%
+                ),
+
+                var(--black);
+
+            color: var(--white);
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            overflow-x: hidden;
+
+        }
+
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            z-index: -1;
+
+            opacity: 0.32;
+
+            background-image:
+
+                linear-gradient(
+                    rgba(255,255,255,0.012) 1px,
+                    transparent 1px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.012) 1px,
+                    transparent 1px
+                );
+
+            background-size:
+                80px 80px;
+
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+
+        button {
+            cursor: pointer;
+        }
+
+
+        /* =========================================================
+           TOP BAR
+        ========================================================= */
+
+        .top-bar {
+
+            height: 34px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-bottom:
+                1px solid var(--border);
+
+            background:
+                rgba(8,8,7,0.8);
+
+            color:
+                #69645b;
+
+            font-size: 7px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .top-bar strong {
+
+            margin-left: 6px;
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        /* =========================================================
+           HEADER
+        ========================================================= */
+
+        .header {
+
+            height: 78px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            background:
+                rgba(7,7,7,0.91);
+
+            backdrop-filter:
+                blur(20px);
+
+            border-bottom:
+                1px solid var(--border);
+
+            padding:
+                0 42px;
+
+        }
+
+
+        .header-inner {
+
+            width: 100%;
+
+            max-width: 1500px;
+
+            height: 100%;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+
+        }
+
+
+        /* =========================================================
+           LOGO
+        ========================================================= */
+
+        .logo {
+
+            min-width: 155px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+        }
+
+
+        .logo-symbol {
+
+            width: 40px;
+
+            height: 40px;
+
+            border:
+                1px solid var(--gold);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color:
+                var(--gold-light);
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 20px;
+
+            position: relative;
+
+        }
+
+
+        .logo-symbol::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 5px;
+
+            height: 5px;
+
+            right: -3px;
+
+            top: -3px;
+
+            background:
+                var(--gold);
+
+        }
+
+
+        .logo-text strong {
+
+            display: block;
+
+            font-size: 17px;
+
+            letter-spacing: 6px;
+
+        }
+
+
+        .logo-text small {
+
+            display: block;
+
+            margin-top: 3px;
+
+            color:
+                #57534c;
+
+            font-size: 6px;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        /* =========================================================
+           CHECKOUT STATUS
+        ========================================================= */
+
+        .checkout-status {
+
+            margin-left: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .status-step {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color:
+                #59554d;
+
+            font-size: 7px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .status-circle {
+
+            width: 26px;
+
+            height: 26px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid var(--border);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color:
+                #777168;
+
+        }
+
+
+        .status-step.active {
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        .status-step.active .status-circle {
+
+            border-color:
+                var(--gold-border);
+
+            background:
+                rgba(198,161,91,0.08);
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        .status-line {
+
+            width: 45px;
+
+            height: 1px;
+
+            background:
+                var(--border);
+
+        }
+
+
+        /* =========================================================
+           PAGE
+        ========================================================= */
+
+        .page {
+
+            width:
+                min(
+                    1450px,
+                    calc(100% - 50px)
+                );
+
+            margin:
+                0 auto;
+
+            padding:
+                44px 0 100px;
+
+        }
+
+
+        /* =========================================================
+           BREADCRUMB
+        ========================================================= */
+
+        .breadcrumb {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color:
+                #5c574f;
+
+            font-size: 8px;
+
+        }
+
+
+        .breadcrumb a:hover {
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        .breadcrumb .current {
+
+            color:
+                #9a9489;
+
+        }
+
+
+        .slash {
+
+            color:
+                var(--gold-dark);
+
+        }
+
+
+        /* =========================================================
+           HEADING
+        ========================================================= */
+
+        .heading {
+
+            margin-top: 40px;
+
+        }
+
+
+        .heading small {
+
+            color:
+                var(--gold);
+
+            font-size: 7px;
+
+            letter-spacing: 3px;
+
+        }
+
+
+        .heading h1 {
+
+            margin-top: 11px;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size:
+                clamp(
+                    40px,
+                    5vw,
+                    63px
+                );
+
+            font-weight:
+                normal;
+
+            letter-spacing:
+                -2px;
+
+            line-height: 1;
+
+        }
+
+
+        .heading p {
+
+            margin-top: 14px;
+
+            color:
+                #68635b;
+
+            font-size: 9px;
+
+        }
+
+
+        /* =========================================================
+           MAIN GRID
+        ========================================================= */
+
+        .checkout-layout {
+
+            margin-top: 45px;
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1fr)
+                390px;
+
+            gap: 30px;
+
+            align-items: start;
+
+        }
+
+
+        /* =========================================================
+           FORM CARD
+        ========================================================= */
+
+        .form-card {
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 6px;
+
+            overflow: hidden;
+
+            background:
+                rgba(255,255,255,0.015);
+
+        }
+
+
+        .card-heading {
+
+            padding:
+                22px 24px;
+
+            border-bottom:
+                1px solid var(--border);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+        }
+
+
+        .card-number {
+
+            width: 30px;
+
+            height: 30px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(198,161,91,0.08);
+
+            border:
+                1px solid var(--gold-border);
+
+            color:
+                var(--gold-light);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 8px;
+
+        }
+
+
+        .card-heading h2 {
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 21px;
+
+            font-weight:
+                normal;
+
+        }
+
+
+        .card-heading span {
+
+            display: block;
+
+            margin-top: 3px;
+
+            color:
+                #5d5951;
+
+            font-size: 7px;
+
+        }
+
+
+        .card-body {
+
+            padding: 25px;
+
+        }
+
+
+        /* =========================================================
+           FORM GRID
+        ========================================================= */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0,1fr));
+
+            gap: 17px;
+
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+        .form-group.full {
+
+            grid-column:
+                1 / -1;
+
+        }
+
+
+        .form-group label {
+
+            margin-bottom: 8px;
+
+            color:
+                #8b857b;
+
+            font-size: 8px;
+
+        }
+
+
+        .required {
+
+            color:
+                var(--gold);
+
+        }
+
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+
+            width: 100%;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            outline: none;
+
+            background:
+                rgba(255,255,255,0.02);
+
+            color:
+                #d5d0c5;
+
+            transition:
+                border-color 0.25s,
+                background 0.25s,
+                box-shadow 0.25s;
+
+        }
+
+
+        .form-group input,
+        .form-group select {
+
+            height: 47px;
+
+            padding:
+                0 14px;
+
+            font-size: 9px;
+
+        }
+
+
+        .form-group textarea {
+
+            min-height: 95px;
+
+            padding:
+                13px 14px;
+
+            resize: vertical;
+
+            font-size: 9px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .form-group select {
+
+            appearance: none;
+
+        }
+
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+
+            color:
+                #4e4a44;
+
+        }
+
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+
+            border-color:
+                var(--gold-border);
+
+            background:
+                rgba(198,161,91,0.025);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(198,161,91,0.025);
+
+        }
+
+
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+
+            border-color:
+                rgba(210,109,103,0.5);
+
+        }
+
+
+        .error-message {
+
+            display: none;
+
+            margin-top: 6px;
+
+            color:
+                var(--danger);
+
+            font-size: 7px;
+
+        }
+
+
+        .form-group.error .error-message {
+
+            display: block;
+
+        }
+
+
+        /* =========================================================
+           ADDRESS HINT
+        ========================================================= */
+
+        .address-hint {
+
+            margin-top: 10px;
+
+            padding: 11px 13px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            background:
+                rgba(198,161,91,0.025);
+
+            color:
+                #666158;
+
+            font-size: 7px;
+
+            line-height: 1.6;
+
+        }
+
+
+        .address-hint strong {
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        /* =========================================================
+           PAYMENT
+        ========================================================= */
+
+        .payment-section {
+
+            margin-top: 24px;
+
+        }
+
+
+        .payment-options {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap: 10px;
+
+        }
+
+
+        .payment-option {
+
+            position: relative;
+
+        }
+
+
+        .payment-option input {
+
+            position: absolute;
+
+            opacity: 0;
+
+            pointer-events: none;
+
+        }
+
+
+        .payment-label {
+
+            min-height: 105px;
+
+            padding: 16px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 5px;
+
+            background:
+                rgba(255,255,255,0.018);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+
+        }
+
+
+        .payment-label:hover {
+
+            border-color:
+                rgba(198,161,91,0.18);
+
+        }
+
+
+        .payment-option input:checked
+        + .payment-label {
+
+            border-color:
+                var(--gold);
+
+            background:
+                rgba(198,161,91,0.055);
+
+            box-shadow:
+                inset 0 0 0 1px
+                rgba(198,161,91,0.12);
+
+        }
+
+
+        .payment-icon {
+
+            width: 35px;
+
+            height: 35px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(198,161,91,0.07);
+
+            color:
+                var(--gold-light);
+
+            font-size: 11px;
+
+        }
+
+
+        .payment-label strong {
+
+            display: block;
+
+            margin-top: 12px;
+
+            color:
+                #bdb7ad;
+
+            font-size: 9px;
+
+        }
+
+
+        .payment-label span {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color:
+                #5d5951;
+
+            font-size: 7px;
+
+            line-height: 1.4;
+
+        }
+
+
+        /* =========================================================
+           PAYMENT DETAILS
+        ========================================================= */
+
+        .payment-details {
+
+            margin-top: 15px;
+
+            padding: 17px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            background:
+                rgba(255,255,255,0.012);
+
+            display: none;
+
+        }
+
+
+        .payment-details.active {
+
+            display: block;
+
+            animation:
+                fadeIn 0.25s ease;
+
+        }
+
+
+        @keyframes fadeIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(5px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        .payment-details-title {
+
+            color:
+                #aaa49a;
+
+            font-size: 8px;
+
+        }
+
+
+        .payment-details-text {
+
+            margin-top: 6px;
+
+            color:
+                #646057;
+
+            font-size: 7px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .payment-input {
+
+            margin-top: 13px;
+
+            width: 100%;
+
+            height: 43px;
+
+            padding:
+                0 13px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            outline: none;
+
+            background:
+                rgba(255,255,255,0.018);
+
+            color:
+                #d0c9be;
+
+            font-size: 9px;
+
+        }
+
+
+        .payment-input:focus {
+
+            border-color:
+                var(--gold-border);
+
+        }
+
+
+        /* =========================================================
+           CHECKBOX
+        ========================================================= */
+
+        .terms {
+
+            margin-top: 20px;
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 10px;
+
+        }
+
+
+        .terms input {
+
+            margin-top: 2px;
+
+            accent-color:
+                var(--gold);
+
+        }
+
+
+        .terms label {
+
+            color:
+                #666158;
+
+            font-size: 7px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .terms a {
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        /* =========================================================
+           RIGHT SUMMARY
+        ========================================================= */
+
+        .order-summary {
+
+            position: sticky;
+
+            top: 125px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 6px;
+
+            overflow: hidden;
+
+            background:
+                rgba(255,255,255,0.018);
+
+        }
+
+
+        .summary-title {
+
+            padding:
+                21px;
+
+            border-bottom:
+                1px solid var(--border);
+
+        }
+
+
+        .summary-title small {
+
+            color:
+                var(--gold);
+
+            font-size: 7px;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .summary-title h2 {
+
+            margin-top: 8px;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-weight:
+                normal;
+
+            font-size: 25px;
+
+        }
+
+
+        .summary-items {
+
+            max-height:
+                330px;
+
+            overflow-y: auto;
+
+        }
+
+
+        .summary-item {
+
+            padding:
+                15px 20px;
+
+            display: grid;
+
+            grid-template-columns:
+                60px
+                minmax(0,1fr)
+                auto;
+
+            gap: 11px;
+
+            border-bottom:
+                1px solid var(--border);
+
+        }
+
+
+        .summary-image {
+
+            width: 60px;
+
+            height: 68px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            overflow: hidden;
+
+            background:
+                #111;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color:
+                #514c44;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 17px;
+
+        }
+
+
+        .summary-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+        }
+
+
+        .summary-item-info {
+
+            min-width: 0;
+
+        }
+
+
+        .summary-item-name {
+
+            color:
+                #bdb7ad;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 12px;
+
+            line-height: 1.3;
+
+        }
+
+
+        .summary-item-quantity {
+
+            margin-top: 7px;
+
+            color:
+                #5f5a52;
+
+            font-size: 7px;
+
+        }
+
+
+        .summary-item-price {
+
+            color:
+                var(--gold-light);
+
+            font-size: 8px;
+
+            white-space: nowrap;
+
+        }
+
+
+        /* =========================================================
+           SUMMARY TOTALS
+        ========================================================= */
+
+        .summary-calculation {
+
+            padding:
+                20px;
+
+        }
+
+
+        .calculation-row {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 13px;
+
+        }
+
+
+        .calculation-row span:first-child {
+
+            color:
+                #666159;
+
+            font-size: 8px;
+
+        }
+
+
+        .calculation-row span:last-child {
+
+            color:
+                #aaa49a;
+
+            font-size: 8px;
+
+        }
+
+
+        .calculation-divider {
+
+            height: 1px;
+
+            background:
+                var(--border);
+
+            margin:
+                18px 0;
+
+        }
+
+
+        .final-total {
+
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: space-between;
+
+        }
+
+
+        .final-total span:first-child {
+
+            color:
+                #8d877d;
+
+            font-size: 9px;
+
+        }
+
+
+        .final-total strong {
+
+            color:
+                var(--gold-light);
+
+            font-size: 25px;
+
+        }
+
+
+        .currency {
+
+            margin-left: 3px;
+
+            color:
+                #796b55;
+
+            font-size: 8px;
+
+        }
+
+
+        /* =========================================================
+           PLACE ORDER
+        ========================================================= */
+
+        .place-order {
+
+            width: 100%;
+
+            height: 55px;
+
+            margin-top: 22px;
+
+            border: none;
+
+            border-radius: 4px;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #ad8548,
+                    #dfbf77
+                );
+
+            color:
+                #11100d;
+
+            font-size: 8px;
+
+            font-weight: bold;
+
+            letter-spacing: 1.7px;
+
+            transition:
+                transform 0.25s,
+                box-shadow 0.25s;
+
+        }
+
+
+        .place-order:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 18px 40px
+                rgba(198,161,91,0.14);
+
+        }
+
+
+        .place-order:disabled {
+
+            opacity: 0.35;
+
+            cursor:
+                not-allowed;
+
+            transform:
+                none;
+
+            box-shadow:
+                none;
+
+        }
+
+
+        /* =========================================================
+           SECURITY
+        ========================================================= */
+
+        .secure-box {
+
+            margin-top: 17px;
+
+            padding:
+                14px;
+
+            border-top:
+                1px solid var(--border);
+
+            display: flex;
+
+            gap: 9px;
+
+        }
+
+
+        .secure-icon {
+
+            width: 28px;
+
+            height: 28px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background:
+                rgba(198,161,91,0.08);
+
+            color:
+                var(--gold-light);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 10px;
+
+        }
+
+
+        .secure-box strong {
+
+            display: block;
+
+            color:
+                #99938a;
+
+            font-size: 8px;
+
+        }
+
+
+        .secure-box span {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color:
+                #57524a;
+
+            font-size: 7px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* =========================================================
+           EMPTY STATE
+        ========================================================= */
+
+        .empty-state {
+
+            min-height: 550px;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            text-align: center;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 6px;
+
+        }
+
+
+        .empty-state .icon {
+
+            width: 90px;
+
+            height: 90px;
+
+            border:
+                1px solid var(--gold-border);
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color:
+                var(--gold-light);
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 31px;
+
+        }
+
+
+        .empty-state h2 {
+
+            margin-top: 25px;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-weight:
+                normal;
+
+            font-size: 30px;
+
+        }
+
+
+        .empty-state p {
+
+            max-width: 400px;
+
+            margin-top: 10px;
+
+            color:
+                #656057;
+
+            font-size: 8px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .back-shop {
+
+            margin-top: 22px;
+
+            height: 45px;
+
+            padding:
+                0 23px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 4px;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #ad8548,
+                    #dfbf77
+                );
+
+            color:
+                #111;
+
+            font-size: 8px;
+
+            font-weight:
+                bold;
+
+        }
+
+
+        /* =========================================================
+           SUCCESS MODAL
+        ========================================================= */
+
+        .modal {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 500;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                rgba(0,0,0,0.82);
+
+            backdrop-filter:
+                blur(10px);
+
+        }
+
+
+        .modal.active {
+
+            display: flex;
+
+        }
+
+
+        .success-box {
+
+            width:
+                min(
+                    480px,
+                    100%
+                );
+
+            padding:
+                42px 30px;
+
+            text-align: center;
+
+            border:
+                1px solid var(--gold-border);
+
+            border-radius: 7px;
+
+            background:
+                #11110f;
+
+            box-shadow:
+                0 35px 90px
+                rgba(0,0,0,0.55);
+
+            animation:
+                modalIn 0.35s ease;
+
+        }
+
+
+        @keyframes modalIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    scale(0.94)
+                    translateY(10px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    scale(1)
+                    translateY(0);
+
+            }
+
+        }
+
+
+        .success-icon {
+
+            width: 75px;
+
+            height: 75px;
+
+            margin: auto;
+
+            border:
+                1px solid var(--gold);
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color:
+                var(--gold-light);
+
+            font-size: 25px;
+
+        }
+
+
+        .success-box h2 {
+
+            margin-top: 23px;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-weight:
+                normal;
+
+            font-size: 30px;
+
+        }
+
+
+        .success-box p {
+
+            margin-top: 11px;
+
+            color:
+                #666158;
+
+            font-size: 8px;
+
+            line-height: 1.8;
+
+        }
+
+
+        .order-number {
+
+            margin-top: 17px;
+
+            padding:
+                13px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            color:
+                var(--gold-light);
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .success-button {
+
+            width: 100%;
+
+            height: 45px;
+
+            margin-top: 20px;
+
+            border: none;
+
+            border-radius: 4px;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #ad8548,
+                    #dfbf77
+                );
+
+            color:
+                #111;
+
+            font-size: 8px;
+
+            font-weight:
+                bold;
+
+        }
+
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+
+        .toast {
+
+            position: fixed;
+
+            right: 25px;
+
+            bottom: 25px;
+
+            z-index: 800;
+
+            min-width: 280px;
+
+            padding: 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            border:
+                1px solid var(--gold-border);
+
+            border-radius: 5px;
+
+            background:
+                rgba(18,18,16,0.97);
+
+            box-shadow:
+                0 20px 50px
+                rgba(0,0,0,0.45);
+
+            transform:
+                translateY(120px);
+
+            opacity: 0;
+
+            transition: 0.35s;
+
+        }
+
+
+        .toast.show {
+
+            transform:
+                translateY(0);
+
+            opacity: 1;
+
+        }
+
+
+        .toast-icon {
+
+            width: 30px;
+
+            height: 30px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(198,161,91,0.09);
+
+            color:
+                var(--gold-light);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+        .toast strong {
+
+            display: block;
+
+            color:
+                #d2ccc1;
+
+            font-size: 8px;
+
+        }
+
+
+        .toast span {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color:
+                #646057;
+
+            font-size: 7px;
+
+        }
+
+
+        /* =========================================================
+           LOADING
+        ========================================================= */
+
+        .loading {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 1000;
+
+            background:
+                #070707;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            gap: 18px;
+
+            transition:
+                opacity 0.45s;
+
+        }
+
+
+        .loading.hidden {
+
+            opacity: 0;
+
+            pointer-events:
+                none;
+
+        }
+
+
+        .loading-logo {
+
+            width: 55px;
+
+            height: 55px;
+
+            border:
+                1px solid var(--gold);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color:
+                var(--gold-light);
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 25px;
+
+            animation:
+                pulse 1.3s infinite;
+
+        }
+
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.45;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+        }
+
+
+        .loading span {
+
+            color:
+                #5a554d;
+
+            font-size: 7px;
+
+            letter-spacing: 3px;
+
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 1050px) {
+
+            .checkout-layout {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .order-summary {
+
+                position: static;
+
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .header {
+
+                height: auto;
+
+                padding:
+                    14px 20px;
+
+            }
+
+
+            .header-inner {
+
+                flex-wrap: wrap;
+
+            }
+
+
+            .logo-text {
+
+                display: none;
+
+            }
+
+
+            .checkout-status {
+
+                margin-left: auto;
+
+            }
+
+
+            .status-step span {
+
+                display: none;
+
+            }
+
+
+            .status-line {
+
+                width: 25px;
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .page {
+
+                width:
+                    calc(100% - 24px);
+
+                padding-top:
+                    30px;
+
+            }
+
+
+            .form-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .form-group.full {
+
+                grid-column:
+                    auto;
+
+            }
+
+
+            .payment-options {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .payment-label {
+
+                min-height:
+                    80px;
+
+            }
+
+
+            .payment-label strong {
+
+                margin-top:
+                    0;
+
+            }
+
+
+            .toast {
+
+                left: 12px;
+
+                right: 12px;
+
+                min-width: 0;
+
+                bottom: 12px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         LOADING
+    ========================================================= -->
+
+    <div
+        class="loading"
+        id="loading"
+    >
+
+        <div class="loading-logo">
+            K
+        </div>
+
+        <span>
+            SECURE CHECKOUT
+        </span>
+
+    </div>
+
+
+    <!-- =========================================================
+         TOP BAR
+    ========================================================= -->
+
+    <div class="top-bar">
+
+        KEMET SECURE CHECKOUT
+
+        <strong>
+            YOUR ORDER IS ALMOST READY
+        </strong>
+
+    </div>
+
+
+    <!-- =========================================================
+         HEADER
+    ========================================================= -->
+
+    <header class="header">
+
+        <div class="header-inner">
+
+
+            <a
+                href="shop.html"
+                class="logo"
+            >
+
+                <div class="logo-symbol">
+                    K
+                </div>
+
+                <div class="logo-text">
+
+                    <strong>
+                        KEMET
+                    </strong>
+
+                    <small>
+                        MODERN MARKETPLACE
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <div class="checkout-status">
+
+                <div class="status-step active">
+
+                    <div class="status-circle">
+                        1
+                    </div>
+
+                    <span>
+                        INFORMATION
+                    </span>
+
+                </div>
+
+
+                <div class="status-line"></div>
+
+
+                <div class="status-step active">
+
+                    <div class="status-circle">
+                        2
+                    </div>
+
+                    <span>
+                        PAYMENT
+                    </span>
+
+                </div>
+
+
+                <div class="status-line"></div>
+
+
+                <div class="status-step">
+
+                    <div class="status-circle">
+                        3
+                    </div>
+
+                    <span>
+                        CONFIRM
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================= -->
+
+    <main class="page">
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+
+            <a href="shop.html">
+                Marketplace
+            </a>
+
+            <span class="slash">
+                /
+            </span>
+
+            <a href="cart.html">
+                Cart
+            </a>
+
+            <span class="slash">
+                /
+            </span>
+
+            <span class="current">
+                Checkout
+            </span>
+
+        </div>
+
+
+        <!-- HEADING -->
+
+        <section class="heading">
+
+            <small>
+                FINAL STEP
+            </small>
+
+            <h1>
+                Complete your order
+            </h1>
+
+            <p>
+                Enter your delivery details and choose your preferred payment method.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================================
+             CHECKOUT
+        ===================================================== -->
+
+        <section
+            class="checkout-layout"
+            id="checkoutLayout"
+        >
+
+
+            <!-- =================================================
+                 LEFT SIDE
+            ================================================= -->
+
+            <div>
+
+
+                <!-- =============================================
+                     CUSTOMER INFORMATION
+                ============================================== -->
+
+                <section class="form-card">
+
+                    <div class="card-heading">
+
+                        <div class="card-number">
+                            01
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Customer information
+                            </h2>
+
+                            <span>
+                                Where should we send your order?
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-body">
+
+                        <form
+                            id="checkoutForm"
+                            novalidate
+                        >
+
+
+                            <div class="form-grid">
+
+
+                                <!-- FIRST NAME -->
+
+                                <div
+                                    class="form-group"
+                                    id="firstNameGroup"
+                                >
+
+                                    <label>
+                                        First name
+                                        <span class="required">
+                                            *
+                                        </span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="firstName"
+                                        placeholder="Enter your first name"
+                                        autocomplete="given-name"
+                                    >
+
+                                    <span class="error-message">
+                                        Please enter your first name.
+                                    </span>
+
+                                </div>
+
+
+                                <!-- LAST NAME -->
+
+                                <div
+                                    class="form-group"
+                                    id="lastNameGroup"
+                                >
+
+                                    <label>
+                                        Last name
+                                        <span class="required">
+                                            *
+                                        </span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="lastName"
+                                        placeholder="Enter your last name"
+                                        autocomplete="family-name"
+                                    >
+
+                                    <span class="error-message">
+                                        Please enter your last name.
+                                    </span>
+
+                                </div>
+
+
+                                <!-- EMAIL -->
+
+                                <div
+                                    class="form-group"
+                                    id="emailGroup"
+                                >
+
+                                    <label>
+                                        Email address
+                                        <span class="required">
+                                            *
+                                        </span>
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        placeholder="you@example.com"
+                                        autocomplete="email"
+                                    >
+
+                                    <span class="error-message">
+                                        Enter a valid email address.
+                                    </span>
+
+                                </div>
+
+
+                                <!-- PHONE -->
+
+                                <div
+                                    class="form-group"
+                                    id="phoneGroup"
+                                >
+
+                                    <label>
+                                        Phone number
+                                        <span class="required">
+                                            *
+                                        </span>
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="phone"
+                                        placeholder="01XXXXXXXXX"
+                                        autocomplete="tel"
+                                    >
+
+                                    <span class="error-message">
+                                        Enter a valid Egyptian phone number.
+                                    </span>
+
+                                </div>
+
+
+                                <!-- GOVERNORATE -->
+
+                                <div
+                                    class="form-group"
+                                    id="governorateGroup"
+                                >
+
+                                    <label>
+                                        Governorate
+                                        <span class="required">
+                                            *
+                                        </span>
+                                    </label>
+
+                                    <select id="governorate">
+
+                                        <option value="">
+                                            Select governorate
+                                        </option>
+
+                                        <option value="cairo">
+                                            Cairo
+                                        </option>
+
+                                        <option value="giza">
+                                            Giza
+                                        </option>
+
+                                        <option value="alexandria">
+                                            Alexandria
+                                        </option>
+
+                                        <option value="qalyubia">
+                                            Qalyubia
+                                        </option>
+
+                                        <option value="dakahlia">
+                                            Dakahlia
+                                        </option>
+
+                                        <option value="gharbia">
+                                            Gharbia
+                                        </option>
+
+                                        <option value="kafr-el-sheikh">
+                                            Kafr El Sheikh
+                                        </option>
+
+                                        <option value="monufia">
+                                            Monufia
+                                        </option>
+
+                                        <option value="sharqia">
+                                            Sharqia
+                                        </option>
+
+                                        <option value="beheira">
+                                            Beheira
+                                        </option>
+
+                                        <option value="damietta">
+                                            Damietta
+                                        </option>
+
+                                        <option value="port-said">
+                                            Port Said
+                                        </option>
+
+                                        <option value="ismailia">
+                                            Ismailia
+                                        </option>
+
+                                        <option value="suez">
+                                            Suez
+                                        </option>
+
+                                        <option value="fayoum">
+                                            Fayoum
+                                        </option>
+
+                                        <option value="beni-suef">
+                                            Beni Suef
+                                        </option>
+
+                                        <option value="minya">
+                                            Minya
+                                        </option>
+
+                                        <option value="assiut">
+                                            Assiut
+                                        </option>
+
+                                        <option value="sohag">
+                                            Sohag
+                                        </option>
+
+                                        <option value="qena">
+                                            Qena
+                                        </option>
+
+                                        <option value="luxor">
+                                            Luxor
+                                        </option>
+
+                                        <option value="aswan">
+                                            Aswan
+                                        </option>
+
+                                    </select>
+
+                                    <span class="error-message">
+                                        Select your governorate.
+                                    </span>
+
+                                </div>
+
+
+                                <!-- CITY -->
+
+                                <div
+                                    class="form-group"
+                                    id="cityGroup"
+                                >
+
+                                    <label>
+                                        City
+                                        <span class="required">
+                                            *
+                                        </span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="city"
+                                        placeholder="Enter your city"
+                                        autocomplete="address-level2"
+                                    >
+
+                                    <span class="error-message">
+                                        Enter your city.
+                                    </span>
+
+                                </div>
+
+
+                                <!-- ADDRESS -->
+
+                                <div
+                                    class="form-group full"
+                                    id="addressGroup"
+                                >
+
+                                    <label>
+                                        Full address
+                                        <span class="required">
+                                            *
+                                        </span>
+                                    </label>
+
+                                    <textarea
+                                        id="address"
+                                        placeholder="Street, building number, floor, apartment..."
+                                        autocomplete="street-address"
+                                    ></textarea>
+
+                                    <span class="error-message">
+                                        Please enter your full address.
+                                    </span>
+
+                                    <div class="address-hint">
+
+                                        <strong>
+                                            Delivery tip:
+                                        </strong>
+
+                                        Add clear landmarks near your address
+                                        to make delivery easier.
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- NOTES -->
+
+                                <div class="form-group full">
+
+                                    <label>
+                                        Order notes
+                                        <span style="color:#57534d;">
+                                            (optional)
+                                        </span>
+                                    </label>
+
+                                    <textarea
+                                        id="notes"
+                                        placeholder="Any special instructions for your order?"
+                                    ></textarea>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================================
+                     PAYMENT
+                ============================================== -->
+
+                <section
+                    class="form-card"
+                    style="margin-top:24px;"
+                >
+
+                    <div class="card-heading">
+
+                        <div class="card-number">
+                            02
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Payment method
+                            </h2>
+
+                            <span>
+                                Choose how you'd like to pay.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-body">
+
+
+                        <div
+                            class="payment-options"
+                            id="paymentOptions"
+                        >
+
+
+                            <!-- VODAFONE CASH -->
+
+                            <div class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment"
+                                    id="vodafone"
+                                    value="vodafone_cash"
+                                >
+
+                                <label
+                                    class="payment-label"
+                                    for="vodafone"
+                                >
+
+                                    <div class="payment-icon">
+                                        V
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Vodafone Cash
+                                        </strong>
+
+                                        <span>
+                                            Pay using your Vodafone Cash wallet.
+                                        </span>
+
+                                    </div>
+
+                                </label>
+
+                            </div>
+
+
+                            <!-- INSTAPAY -->
+
+                            <div class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment"
+                                    id="instapay"
+                                    value="instapay"
+                                >
+
+                                <label
+                                    class="payment-label"
+                                    for="instapay"
+                                >
+
+                                    <div class="payment-icon">
+                                        I
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            InstaPay
+                                        </strong>
+
+                                        <span>
+                                            Transfer securely through InstaPay.
+                                        </span>
+
+                                    </div>
+
+                                </label>
+
+                            </div>
+
+
+                            <!-- CARD -->
+
+                            <div class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment"
+                                    id="card"
+                                    value="card"
+                                >
+
+                                <label
+                                    class="payment-label"
+                                    for="card"
+                                >
+
+                                    <div class="payment-icon">
+                                        C
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            Bank Card
+                                        </strong>
+
+                                        <span>
+                                            Visa or Mastercard.
+                                        </span>
+
+                                    </div>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- VODAFONE DETAILS -->
+
+                        <div
+                            class="payment-details"
+                            id="vodafoneDetails"
+                        >
+
+                            <div class="payment-details-title">
+                                Vodafone Cash payment
+                            </div>
+
+                            <div class="payment-details-text">
+                                Enter the mobile number associated with
+                                your Vodafone Cash wallet.
+                            </div>
+
+                            <input
+                                class="payment-input"
+                                type="tel"
+                                id="vodafoneNumber"
+                                placeholder="01XXXXXXXXX"
+                            >
+
+                        </div>
+
+
+                        <!-- INSTAPAY DETAILS -->
+
+                        <div
+                            class="payment-details"
+                            id="instapayDetails"
+                        >
+
+                            <div class="payment-details-title">
+                                InstaPay payment
+                            </div>
+
+                            <div class="payment-details-text">
+                                After confirming the order, the secure
+                                payment instructions will be provided.
+                            </div>
+
+                            <input
+                                class="payment-input"
+                                type="text"
+                                id="instapayAccount"
+                                placeholder="InstaPay account / mobile"
+                            >
+
+                        </div>
+
+
+                        <!-- CARD DETAILS -->
+
+                        <div
+                            class="payment-details"
+                            id="cardDetails"
+                        >
+
+                            <div class="payment-details-title">
+                                Card payment
+                            </div>
+
+                            <div class="payment-details-text">
+                                Card information will be handled by
+                                the configured payment gateway.
+                            </div>
+
+                            <input
+                                class="payment-input"
+                                type="text"
+                                placeholder="Card payment will open securely"
+                                disabled
+                            >
+
+                        </div>
+
+
+                        <!-- TERMS -->
+
+                        <div class="terms">
+
+                            <input
+                                type="checkbox"
+                                id="terms"
+                            >
+
+                            <label for="terms">
+
+                                I agree to the KEMET
+                                <a href="#">
+                                    Terms & Conditions
+                                </a>
+                                and
+                                <a href="#">
+                                    Privacy Policy
+                                </a>.
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =================================================
+                 RIGHT SIDE
+            ================================================= -->
+
+            <aside
+                class="order-summary"
+                id="orderSummary"
+            >
+
+                <div class="summary-title">
+
+                    <small>
+                        ORDER REVIEW
+                    </small>
+
+                    <h2>
+                        Your order
+                    </h2>
+
+                </div>
+
+
+                <div
+                    class="summary-items"
+                    id="summaryItems"
+                >
+                </div>
+
+
+                <div class="summary-calculation">
+
+
+                    <div class="calculation-row">
+
+                        <span>
+                            Subtotal
+                        </span>
+
+                        <span>
+                            <span id="subtotal">
+                                0
+                            </span>
+                            EGP
+                        </span>
+
+                    </div>
+
+
+                    <div class="calculation-row">
+
+                        <span>
+                            Delivery
+                        </span>
+
+                        <span id="delivery">
+                            Calculated
+                        </span>
+
+                    </div>
+
+
+                    <div class="calculation-row">
+
+                        <span>
+                            KEMET savings
+                        </span>
+
+                        <span
+                            id="discount"
+                            style="color:#96a46e;"
+                        >
+                            0 EGP
+                        </span>
+
+                    </div>
+
+
+                    <div class="calculation-divider">
+                    </div>
+
+
+                    <div class="final-total">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <div>
+
+                            <strong id="total">
+                                0
+                            </strong>
+
+                            <span class="currency">
+                                EGP
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="place-order"
+                        id="placeOrder"
+                    >
+                        PLACE ORDER
+                    </button>
+
+
+                    <div class="secure-box">
+
+                        <div class="secure-icon">
+                            ✓
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Secure KEMET checkout
+                            </strong>
+
+                            <span>
+                                Your order details are protected
+                                during checkout.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- =====================================================
+             EMPTY CART
+        ===================================================== -->
+
+        <section
+            class="empty-state"
+            id="emptyState"
+        >
+
+            <div class="icon">
+                K
+            </div>
+
+            <h2>
+                Your cart is empty
+            </h2>
+
+            <p>
+                There are no products to checkout yet.
+                Go back to KEMET marketplace and add something
+                you love.
+            </p>
+
+            <a
+                href="shop.html"
+                class="back-shop"
+            >
+                EXPLORE KEMET
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         SUCCESS MODAL
+    ========================================================= -->
+
+    <div
+        class="modal"
+        id="successModal"
+    >
+
+        <div class="success-box">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h2>
+                Order received
+            </h2>
+
+            <p>
+                Your KEMET order has been successfully created.
+                Order confirmation will be connected to your
+                account and email system when the backend is active.
+            </p>
+
+            <div
+                class="order-number"
+                id="orderNumber"
+            >
+                KMT-000000
+            </div>
+
+            <button
+                type="button"
+                class="success-button"
+                id="continueButton"
+            >
+                CONTINUE SHOPPING
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         TOAST
+    ========================================================= -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <div class="toast-icon">
+            !
+        </div>
+
+        <div>
+
+            <strong id="toastTitle">
+                Notice
+            </strong>
+
+            <span id="toastMessage">
+                Please complete the required fields.
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================= -->
+
+    <script src="script.js"></script>
+
+
+    <script>
+
+        /* =========================================================
+           GLOBAL DATA
+        ========================================================= */
+
+        let cart = [];
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const loading =
+            document.getElementById(
+                "loading"
+            );
+
+        const checkoutLayout =
+            document.getElementById(
+                "checkoutLayout"
+            );
+
+        const emptyState =
+            document.getElementById(
+                "emptyState"
+            );
+
+        const summaryItems =
+            document.getElementById(
+                "summaryItems"
+            );
+
+        const subtotalElement =
+            document.getElementById(
+                "subtotal"
+            );
+
+        const deliveryElement =
+            document.getElementById(
+                "delivery"
+            );
+
+        const discountElement =
+            document.getElementById(
+                "discount"
+            );
+
+        const totalElement =
+            document.getElementById(
+                "total"
+            );
+
+        const successModal =
+            document.getElementById(
+                "successModal"
+            );
+
+
+        /* =========================================================
+           ESCAPE HTML
+        ========================================================= */
+
+        function escapeHtml(
+            value
+        ) {
+
+            if (
+                value === null ||
+                value === undefined
+            ) {
+
+                return "";
+
+            }
+
+
+            return String(value)
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+
+        }
+
+
+        /* =========================================================
+           FORMAT MONEY
+        ========================================================= */
+
+        function formatMoney(
+            amount
+        ) {
+
+            return Number(
+                amount || 0
+            ).toLocaleString(
+                "en-EG",
+                {
+                    maximumFractionDigits: 2
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           LOAD CART
+        ========================================================= */
+
+        function loadCart() {
+
+            try {
+
+                cart =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "kemet_cart"
+                        )
+                    ) || [];
+
+            } catch (
+                error
+            ) {
+
+                cart = [];
+
+            }
+
+
+            if (
+                !Array.isArray(cart)
+            ) {
+
+                cart = [];
+
+            }
+
+
+            if (
+                cart.length === 0
+            ) {
+
+                checkoutLayout.style.display =
+                    "none";
+
+                emptyState.style.display =
+                    "flex";
+
+                hideLoading();
+
+                return;
+
+            }
+
+
+            checkoutLayout.style.display =
+                "grid";
+
+            emptyState.style.display =
+                "none";
+
+
+            renderOrder();
+
+
+            hideLoading();
+
+        }
+
+
+        /* =========================================================
+           RENDER ORDER
+        ========================================================= */
+
+        function renderOrder() {
+
+            summaryItems.innerHTML =
+                "";
+
+
+            let subtotal = 0;
+
+
+            cart.forEach(
+                function (
+                    item
+                ) {
+
+                    const quantity =
+                        Math.max(
+                            1,
+                            Number(
+                                item.quantity || 1
+                            )
+                        );
+
+
+                    const price =
+                        Number(
+                            item.price || 0
+                        );
+
+
+                    const itemTotal =
+                        price *
+                        quantity;
+
+
+                    subtotal +=
+                        itemTotal;
+
+
+                    const itemElement =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    itemElement.className =
+                        "summary-item";
+
+
+                    itemElement.innerHTML =
+                        `
+
+                        <div class="summary-image">
+
+                            ${
+                                item.image
+
+                                ?
+
+                                `
+                                <img
+                                    src="${escapeHtml(item.image)}"
+                                    alt="${escapeHtml(item.name || "Product")}"
+                                >
+                                `
+
+                                :
+
+                                `K`
+                            }
+
+                        </div>
+
+
+                        <div class="summary-item-info">
+
+                            <div class="summary-item-name">
+                                ${escapeHtml(
+                                    item.name ||
+                                    "KEMET Product"
+                                )}
+                            </div>
+
+                            <div class="summary-item-quantity">
+                                Quantity: ${quantity}
+                            </div>
+
+                        </div>
+
+
+                        <div class="summary-item-price">
+
+                            ${formatMoney(itemTotal)}
+                            EGP
+
+                        </div>
+
+                        `;
+
+
+                    summaryItems.appendChild(
+                        itemElement
+                    );
+
+                }
+            );
+
+
+            const delivery = 0;
+
+            const discount = 0;
+
+            const total =
+                subtotal +
+                delivery -
+                discount;
+
+
+            subtotalElement.textContent =
+                formatMoney(
+                    subtotal
+                );
+
+
+            deliveryElement.textContent =
+                subtotal > 0
+                    ? "At checkout"
+                    : "—";
+
+
+            discountElement.textContent =
+                formatMoney(
+                    discount
+                ) +
+                " EGP";
+
+
+            totalElement.textContent =
+                formatMoney(
+                    total
+                );
+
+        }
+
+
+        /* =========================================================
+           PAYMENT SELECTION
+        ========================================================= */
+
+        const paymentInputs =
+            document.querySelectorAll(
+                'input[name="payment"]'
+            );
+
+
+        paymentInputs.forEach(
+            function (
+                input
+            ) {
+
+                input.addEventListener(
+                    "change",
+                    function () {
+
+                        document
+                            .querySelectorAll(
+                                ".payment-details"
+                            )
+                            .forEach(
+                                function (
+                                    box
+                                ) {
+
+                                    box.classList.remove(
+                                        "active"
+                                    );
+
+                                }
+                            );
+
+
+                        if (
+                            input.value ===
+                            "vodafone_cash"
+                        ) {
+
+                            document
+                                .getElementById(
+                                    "vodafoneDetails"
+                                )
+                                .classList.add(
+                                    "active"
+                                );
+
+                        }
+
+
+                        if (
+                            input.value ===
+                            "instapay"
+                        ) {
+
+                            document
+                                .getElementById(
+                                    "instapayDetails"
+                                )
+                                .classList.add(
+                                    "active"
+                                );
+
+                        }
+
+
+                        if (
+                            input.value ===
+                            "card"
+                        ) {
+
+                            document
+                                .getElementById(
+                                    "cardDetails"
+                                )
+                                .classList.add(
+                                    "active"
+                                );
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =========================================================
+           VALIDATION HELPERS
+        ========================================================= */
+
+        function setError(
+            id,
+            hasError
+        ) {
+
+            const group =
+                document.getElementById(
+                    id + "Group"
+                );
+
+
+            if (!group) {
+                return;
+            }
+
+
+            if (hasError) {
+
+                group.classList.add(
+                    "error"
+                );
+
+            } else {
+
+                group.classList.remove(
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        function isValidEmail(
+            email
+        ) {
+
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+                .test(email);
+
+        }
+
+
+        function isValidEgyptPhone(
+            phone
+        ) {
+
+            return /^01[0125][0-9]{8}$/
+                .test(
+                    phone.replace(
+                        /\s+/g,
+                        ""
+                    )
+                );
+
+        }
+
+
+        /* =========================================================
+           VALIDATE FORM
+        ========================================================= */
+
+        function validateForm() {
+
+            let valid = true;
+
+
+            const firstName =
+                document
+                    .getElementById(
+                        "firstName"
+                    )
+                    .value
+                    .trim();
+
+
+            const lastName =
+                document
+                    .getElementById(
+                        "lastName"
+                    )
+                    .value
+                    .trim();
+
+
+            const email =
+                document
+                    .getElementById(
+                        "email"
+                    )
+                    .value
+                    .trim();
+
+
+            const phone =
+                document
+                    .getElementById(
+                        "phone"
+                    )
+                    .value
+                    .trim();
+
+
+            const governorate =
+                document
+                    .getElementById(
+                        "governorate"
+                    )
+                    .value;
+
+
+            const city =
+                document
+                    .getElementById(
+                        "city"
+                    )
+                    .value
+                    .trim();
+
+
+            const address =
+                document
+                    .getElementById(
+                        "address"
+                    )
+                    .value
+                    .trim();
+
+
+            setError(
+                "firstName",
+                firstName.length < 2
+            );
+
+
+            if (
+                firstName.length < 2
+            ) {
+
+                valid = false;
+
+            }
+
+
+            setError(
+                "lastName",
+                lastName.length < 2
+            );
+
+
+            if (
+                lastName.length < 2
+            ) {
+
+                valid = false;
+
+            }
+
+
+            setError(
+                "email",
+                !isValidEmail(email)
+            );
+
+
+            if (
+                !isValidEmail(email)
+            ) {
+
+                valid = false;
+
+            }
+
+
+            setError(
+                "phone",
+                !isValidEgyptPhone(phone)
+            );
+
+
+            if (
+                !isValidEgyptPhone(phone)
+            ) {
+
+                valid = false;
+
+            }
+
+
+            setError(
+                "governorate",
+                !governorate
+            );
+
+
+            if (!governorate) {
+
+                valid = false;
+
+            }
+
+
+            setError(
+                "city",
+                city.length < 2
+            );
+
+
+            if (
+                city.length < 2
+            ) {
+
+                valid = false;
+
+            }
+
+
+            setError(
+                "address",
+                address.length < 5
+            );
+
+
+            if (
+                address.length < 5
+            ) {
+
+                valid = false;
+
+            }
+
+
+            const payment =
+                document.querySelector(
+                    'input[name="payment"]:checked'
+                );
+
+
+            if (!payment) {
+
+                valid = false;
+
+
+                showToast(
+                    "Payment required",
+                    "Choose a payment method to continue."
+                );
+
+            }
+
+
+            const terms =
+                document.getElementById(
+                    "terms"
+                ).checked;
+
+
+            if (!terms) {
+
+                valid = false;
+
+
+                showToast(
+                    "Terms required",
+                    "Please accept the terms and conditions."
+                );
+
+            }
+
+
+            if (
+                payment &&
+                payment.value ===
+                "vodafone_cash"
+            ) {
+
+                const number =
+                    document
+                        .getElementById(
+                            "vodafoneNumber"
+                        )
+                        .value
+                        .trim();
+
+
+                if (
+                    !isValidEgyptPhone(
+                        number
+                    )
+                ) {
+
+                    valid = false;
+
+
+                    showToast(
+                        "Invalid Vodafone Cash number",
+                        "Enter a valid Egyptian mobile number."
+                    );
+
+                }
+
+            }
+
+
+            if (
+                payment &&
+                payment.value ===
+                "instapay"
+            ) {
+
+                const account =
+                    document
+                        .getElementById(
+                            "instapayAccount"
+                        )
+                        .value
+                        .trim();
+
+
+                if (
+                    account.length < 3
+                ) {
+
+                    valid = false;
+
+
+                    showToast(
+                        "InstaPay information required",
+                        "Enter your InstaPay account information."
+                    );
+
+                }
+
+            }
+
+
+            return valid;
+
+        }
+
+
+        /* =========================================================
+           PLACE ORDER
+        ========================================================= */
+
+        document
+            .getElementById(
+                "placeOrder"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        cart.length === 0
+                    ) {
+
+                        showToast(
+                            "Cart is empty",
+                            "Add products before checkout."
+                        );
+
+                        return;
+
+                    }
+
+
+                    if (
+                        !validateForm()
+                    ) {
+
+                        showToast(
+                            "Check your information",
+                            "Please complete the required fields."
+                        );
+
+                        return;
+
+                    }
+
+
+                    createOrder();
+
+                }
+            );
+
+
+        /* =========================================================
+           CREATE ORDER
+        ========================================================= */
+
+        function createOrder() {
+
+            const orderId =
+                createOrderId();
+
+
+            const customer = {
+
+                firstName:
+                    document
+                        .getElementById(
+                            "firstName"
+                        )
+                        .value
+                        .trim(),
+
+                lastName:
+                    document
+                        .getElementById(
+                            "lastName"
+                        )
+                        .value
+                        .trim(),
+
+                email:
+                    document
+                        .getElementById(
+                            "email"
+                        )
+                        .value
+                        .trim(),
+
+                phone:
+                    document
+                        .getElementById(
+                            "phone"
+                        )
+                        .value
+                        .trim(),
+
+                governorate:
+                    document
+                        .getElementById(
+                            "governorate"
+                        )
+                        .value,
+
+                city:
+                    document
+                        .getElementById(
+                            "city"
+                        )
+                        .value
+                        .trim(),
+
+                address:
+                    document
+                        .getElementById(
+                            "address"
+                        )
+                        .value
+                        .trim(),
+
+                notes:
+                    document
+                        .getElementById(
+                            "notes"
+                        )
+                        .value
+                        .trim()
+
+            };
+
+
+            const payment =
+                document.querySelector(
+                    'input[name="payment"]:checked'
+                );
+
+
+            let subtotal = 0;
+
+
+            cart.forEach(
+                function (
+                    item
+                ) {
+
+                    subtotal +=
+                        Number(
+                            item.price || 0
+                        ) *
+                        Number(
+                            item.quantity || 1
+                        );
+
+                }
+            );
+
+
+            const order = {
+
+                id:
+                    orderId,
+
+                customer:
+                    customer,
+
+                paymentMethod:
+                    payment.value,
+
+                items:
+                    cart,
+
+                subtotal:
+                    subtotal,
+
+                delivery:
+                    0,
+
+                discount:
+                    0,
+
+                total:
+                    subtotal,
+
+                status:
+                    "pending",
+
+                createdAt:
+                    new Date().toISOString()
+
+            };
+
+
+            /*
+                Temporary browser-side persistence.
+
+                When the KEMET backend is connected,
+                this same order object can be sent to
+                server.js / database.js instead.
+            */
+
+
+            const oldOrders =
+                JSON.parse(
+                    localStorage.getItem(
+                        "kemet_orders"
+                    )
+                ) || [];
+
+
+            oldOrders.push(
+                order
+            );
+
+
+            localStorage.setItem(
+                "kemet_orders",
+                JSON.stringify(
+                    oldOrders
+                )
+            );
+
+
+            /*
+                Clear current cart after creating order.
+            */
+
+            localStorage.removeItem(
+                "kemet_cart"
+            );
+
+
+            document
+                .getElementById(
+                    "orderNumber"
+                )
+                .textContent =
+                orderId;
+
+
+            successModal.classList.add(
+                "active"
+            );
+
+        }
+
+
+        /* =========================================================
+           ORDER ID
+        ========================================================= */
+
+        function createOrderId() {
+
+            const now =
+                new Date();
+
+
+            const year =
+                String(
+                    now.getFullYear()
+                ).slice(-2);
+
+
+            const random =
+                Math.floor(
+                    100000 +
+                    Math.random() *
+                    900000
+                );
+
+
+            return (
+                "KMT-" +
+                year +
+                "-" +
+                random
+            );
+
+        }
+
+
+        /* =========================================================
+           CONTINUE SHOPPING
+        ========================================================= */
+
+        document
+            .getElementById(
+                "continueButton"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.href =
+                        "shop.html";
+
+                }
+            );
+
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+
+        let toastTimer;
+
+
+        function showToast(
+            title,
+            message
+        ) {
+
+            const toast =
+                document.getElementById(
+                    "toast"
+                );
+
+
+            document.getElementById(
+                "toastTitle"
+            ).textContent =
+                title;
+
+
+            document.getElementById(
+                "toastMessage"
+            ).textContent =
+                message;
+
+
+            toast.classList.add(
+                "show"
+            );
+
+
+            clearTimeout(
+                toastTimer
+            );
+
+
+            toastTimer =
+                setTimeout(
+                    function () {
+
+                        toast.classList.remove(
+                            "show"
+                        );
+
+                    },
+                    3500
+                );
+
+        }
+
+
+        /* =========================================================
+           LOADING
+        ========================================================= */
+
+        function hideLoading() {
+
+            setTimeout(
+                function () {
+
+                    loading.classList.add(
+                        "hidden"
+                    );
+
+                },
+                250
+            );
+
+        }
+
+
+        /* =========================================================
+           START
+        ========================================================= */
+
+        loadCart();
+
+    </script>
+
+</body>
+
+</html>

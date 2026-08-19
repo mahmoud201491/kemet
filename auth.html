@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KEMET | Account</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0b0b0b;
+            --dark: #11110f;
+            --card: #171715;
+            --gold: #c9a45f;
+            --gold-light: #e0c17d;
+            --white: #f8f5ed;
+            --gray: #99958b;
+            --line: rgba(255, 255, 255, 0.09);
+            --danger: #df7770;
+            --success: #7fc291;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(201, 164, 95, 0.12),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(201, 164, 95, 0.08),
+                    transparent 30%
+                ),
+                var(--black);
+            color: var(--white);
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* =========================
+           BACKGROUND
+        ========================= */
+
+        .background-grid {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.35;
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.025) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.025) 1px,
+                    transparent 1px
+                );
+            background-size: 70px 70px;
+        }
+
+        .circle {
+            position: fixed;
+            width: 480px;
+            height: 480px;
+            border: 1px solid rgba(201,164,95,0.08);
+            border-radius: 50%;
+            top: -220px;
+            right: -170px;
+            pointer-events: none;
+        }
+
+        .circle::before {
+            content: "";
+            position: absolute;
+            inset: 70px;
+            border: 1px solid rgba(201,164,95,0.07);
+            border-radius: 50%;
+        }
+
+        .circle::after {
+            content: "";
+            position: absolute;
+            inset: 140px;
+            border: 1px solid rgba(201,164,95,0.08);
+            border-radius: 50%;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            position: relative;
+            z-index: 5;
+            height: 80px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 55px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .logo-mark {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-light);
+            font-family: Georgia, serif;
+            font-size: 23px;
+            position: relative;
+        }
+
+        .logo-mark::after {
+            content: "";
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: var(--gold);
+            right: -3px;
+            top: -3px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .logo-text strong {
+            font-size: 16px;
+            letter-spacing: 7px;
+        }
+
+        .logo-text small {
+            color: #66645d;
+            font-size: 7px;
+            letter-spacing: 3px;
+        }
+
+        .home-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #8c8980;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .home-button span {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .home-button:hover {
+            color: var(--gold-light);
+        }
+
+        .home-button:hover span {
+            border-color: var(--gold);
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        main {
+            position: relative;
+            z-index: 2;
+            width: min(1180px, calc(100% - 50px));
+            min-height: calc(100vh - 80px);
+            margin: auto;
+            display: grid;
+            grid-template-columns: 0.9fr 1fr;
+            gap: 90px;
+            align-items: center;
+            padding: 60px 0;
+        }
+
+        /* =========================
+           LEFT SIDE
+        ========================= */
+
+        .intro {
+            animation: appearLeft 0.8s ease both;
+        }
+
+        @keyframes appearLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .intro-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .intro-label::before {
+            content: "";
+            width: 38px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .intro h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(55px, 7vw, 92px);
+            line-height: 0.9;
+            font-weight: normal;
+            letter-spacing: -5px;
+        }
+
+        .intro h1 span {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.45);
+        }
+
+        .intro p {
+            max-width: 430px;
+            margin-top: 30px;
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .intro-line {
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                var(--gold),
+                transparent
+            );
+            margin-top: 45px;
+        }
+
+        .intro-info {
+            display: flex;
+            gap: 25px;
+            margin-top: 22px;
+        }
+
+        .info-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #67645c;
+            font-size: 9px;
+        }
+
+        .info-box strong {
+            color: var(--gold);
+            font-size: 12px;
+        }
+
+        /* =========================
+           AUTH CARD
+        ========================= */
+
+        .auth-card {
+            background: rgba(23, 23, 21, 0.88);
+            border: 1px solid var(--line);
+            padding: 9px;
+            box-shadow:
+                0 35px 90px rgba(0,0,0,0.45);
+            backdrop-filter: blur(20px);
+            animation: appearCard 0.8s ease both;
+        }
+
+        @keyframes appearCard {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-inner {
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 38px;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.045),
+                    rgba(255,255,255,0.01)
+                );
+        }
+
+        /* =========================
+           TABS
+        ========================= */
+
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 35px;
+        }
+
+        .tab {
+            position: relative;
+            background: transparent;
+            color: #77746c;
+            padding: 17px 10px;
+            border: 0;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .tab.active {
+            color: var(--gold-light);
+        }
+
+        .tab.active::after {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            left: 15%;
+            width: 70%;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        /* =========================
+           TITLE
+        ========================= */
+
+        .auth-title {
+            margin-bottom: 25px;
+        }
+
+        .auth-title small {
+            color: var(--gold);
+            font-size: 9px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .auth-title h2 {
+            margin-top: 7px;
+            font-size: 27px;
+            letter-spacing: -1px;
+        }
+
+        .auth-title p {
+            color: #77746d;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form {
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form.active {
+            display: flex;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        label {
+            color: #8a877f;
+            font-size: 9px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box input,
+        .input-box select {
+            width: 100%;
+            height: 53px;
+            border: 1px solid rgba(255,255,255,0.09);
+            background: rgba(0,0,0,0.18);
+            color: white;
+            padding: 0 16px;
+            outline: none;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .input-box select {
+            appearance: none;
+        }
+
+        .input-box input::placeholder {
+            color: #4d4b46;
+        }
+
+        .input-box input:focus,
+        .input-box select:focus {
+            border-color: rgba(201,164,95,0.65);
+            background: rgba(201,164,95,0.035);
+            box-shadow: 0 0 0 3px rgba(201,164,95,0.04);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: #65625b;
+            font-size: 13px;
+        }
+
+        .password-toggle:hover {
+            color: var(--gold);
+        }
+
+        /* =========================
+           ROLE SELECT
+        ========================= */
+
+        .role-title {
+            color: #8a877f;
+            font-size: 9px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+        .roles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .role {
+            position: relative;
+        }
+
+        .role input {
+            display: none;
+        }
+
+        .role label {
+            min-height: 78px;
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 13px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .role-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--gold);
+            font-size: 15px;
+        }
+
+        .role-text {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .role-text strong {
+            color: #ddd8cd;
+            font-size: 11px;
+        }
+
+        .role-text span {
+            color: #626058;
+            font-size: 8px;
+            line-height: 1.4;
+        }
+
+        .role input:checked + label {
+            border-color: var(--gold);
+            background: rgba(201,164,95,0.07);
+        }
+
+        .role input:checked + label .role-icon {
+            background: var(--gold);
+            color: #111;
+        }
+
+        /* =========================
+           CHECKBOX
+        ========================= */
+
+        .check-line {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            color: #6e6b64;
+            font-size: 9px;
+            line-height: 1.6;
+            cursor: pointer;
+        }
+
+        .check-line input {
+            margin-top: 3px;
+            accent-color: var(--gold);
+        }
+
+        .check-line a {
+            color: var(--gold-light);
+        }
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .main-button {
+            width: 100%;
+            height: 57px;
+            border: 0;
+            border-radius: 40px;
+            background: linear-gradient(
+                100deg,
+                #b88e50,
+                #dfbd7d
+            );
+            color: #17130d;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px 0 25px;
+            overflow: hidden;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .main-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,0.3),
+                transparent
+            );
+            transition: 0.6s;
+        }
+
+        .main-button:hover::before {
+            left: 100%;
+        }
+
+        .main-button:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 18px 40px rgba(201,164,95,0.18);
+        }
+
+        .button-arrow {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        /* =========================
+           SOCIAL LOGIN
+        ========================= */
+
+        .social-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 22px 0 14px;
+            color: #55524b;
+            font-size: 8px;
+        }
+
+        .social-title::before,
+        .social-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .social-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .social-button {
+            height: 47px;
+            border: 1px solid var(--line);
+            background: rgba(255,255,255,0.02);
+            color: #b5b0a6;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .social-button:hover {
+            border-color: rgba(201,164,95,0.4);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           MESSAGE
+        ========================= */
+
+        .message {
+            display: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.error {
+            color: var(--danger);
+            border: 1px solid rgba(223,119,112,0.2);
+            background: rgba(223,119,112,0.05);
+        }
+
+        .message.success {
+            color: var(--success);
+            border: 1px solid rgba(127,194,145,0.2);
+            background: rgba(127,194,145,0.05);
+        }
+
+        /* =========================
+           FOOTER CARD
+        ========================= */
+
+        .secure-info {
+            border-top: 1px solid var(--line);
+            margin-top: 24px;
+            padding-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            color: #4e4c47;
+            font-size: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .secure-info span {
+            color: var(--gold);
+        }
+
+        /* =========================
+           LOADING
+        ========================= */
+
+        .loading {
+            pointer-events: none;
+            opacity: 0.65;
+        }
+
+        .spinner {
+            width: 17px;
+            height: 17px;
+            border: 2px solid rgba(0,0,0,0.2);
+            border-top-color: #17130d;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 950px) {
+
+            main {
+                grid-template-columns: 1fr;
+                gap: 45px;
+                max-width: 650px;
+            }
+
+            .intro {
+                text-align: center;
+            }
+
+            .intro-label {
+                justify-content: center;
+            }
+
+            .intro p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .intro-line {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .intro-info {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 0 20px;
+            }
+
+            .logo-text {
+                display: none;
+            }
+
+            main {
+                width: calc(100% - 24px);
+                padding: 35px 0 50px;
+            }
+
+            .intro h1 {
+                font-size: 58px;
+                letter-spacing: -3px;
+            }
+
+            .auth-inner {
+                padding: 25px 17px;
+            }
+
+            .field-row {
+                grid-template-columns: 1fr;
+            }
+
+            .social-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .roles {
+                grid-template-columns: 1fr;
+            }
+
+            .secure-info {
+                gap: 9px;
+                font-size: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-grid"></div>
+    <div class="circle"></div>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+
+            <div class="logo-mark">
+                K
+            </div>
+
+            <div class="logo-text">
+
+                <strong>KEMET</strong>
+
+                <small>
+                    MODERN MARKETPLACE
+                </small>
+
+            </div>
+
+        </a>
+
+        <a href="index.html" class="home-button">
+
+            <span>←</span>
+
+            Back to store
+
+        </a>
+
+        <button
+            type="button"
+            class="header-action language-action"
+            id="languageButton"
+            aria-label="Change language">
+
+            <span>
+                EN
+            </span>
+
+        </button>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main>
+
+
+        <!-- LEFT -->
+
+        <section class="intro">
+
+            <div class="intro-label">
+                WELCOME TO KEMET
+            </div>
+
+            <h1>
+                Your
+                <br>
+                <span>world.</span>
+                <br>
+                Your way.
+            </h1>
+
+            <p>
+                One account connects your entire Kemet
+                experience. Discover products, manage
+                your orders, save your favorites, or
+                build your own store as a seller.
+            </p>
+
+            <div class="intro-line"></div>
+
+            <div class="intro-info">
+
+                <div class="info-box">
+                    <strong>01</strong>
+                    Secure
+                </div>
+
+                <div class="info-box">
+                    <strong>02</strong>
+                    Personal
+                </div>
+
+                <div class="info-box">
+                    <strong>03</strong>
+                    Connected
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AUTH CARD -->
+
+        <section class="auth-card">
+
+            <div class="auth-inner">
+
+
+                <!-- TABS -->
+
+                <div class="tabs">
+
+                    <button
+                        class="tab active"
+                        id="loginTab"
+                        type="button">
+
+                        SIGN IN
+
+                    </button>
+
+                    <button
+                        class="tab"
+                        id="registerTab"
+                        type="button">
+
+                        CREATE ACCOUNT
+
+                    </button>
+
+                </div>
+
+
+                <!-- LOGIN -->
+
+                <form
+                    class="form active"
+                    id="loginForm">
+
+                    <div class="auth-title">
+
+                        <small>
+                            WELCOME BACK
+                        </small>
+
+                        <h2>
+                            Sign in to Kemet
+                        </h2>
+
+                        <p>
+                            Access your account and continue
+                            where you left off.
+                        </p>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            EMAIL ADDRESS
+                        </label>
+
+                        <div class="input-box">
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            PASSWORD
+                        </label>
+
+                        <div class="input-box">
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                placeholder="Your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="loginPassword">
+
+                                ◉
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="message"
+                        id="loginMessage">
+                    </div>
+
+
+                    <div
+                        style="
+                        display:flex;
+                        justify-content:space-between;
+                        align-items:center;
+                        font-size:9px;
+                        color:#77736b;
+                        ">
+
+                        <label
+                            style="
+                            display:flex;
+                            align-items:center;
+                            gap:7px;
+                            cursor:pointer;
+                            ">
+
+                            <input
+                                type="checkbox"
+                                id="rememberMe">
+
+                            Remember me
+
+                        </label>
+
+                        <a
+                            href="#"
+                            id="forgotPassword"
+                            style="color:#d7b576;">
+
+                            Forgot password?
+
+                        </a>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="main-button"
+                        id="loginButton">
+
+                        <span>
+                            SIGN IN TO KEMET
+                        </span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+
+                    <div class="social-title">
+                        OR CONTINUE WITH
+                    </div>
+
+
+                    <div class="social-buttons">
+
+                        <button
+                            type="button"
+                            class="social-button"
+                            id="googleButton">
+
+                            G &nbsp; Google
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="social-button"
+                            id="facebookButton">
+
+                            f &nbsp; Facebook
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- REGISTER -->
+
+                <form
+                    class="form"
+                    id="registerForm">
+
+                    <div class="auth-title">
+
+                        <small>
+                            JOIN KEMET
+                        </small>
+
+                        <h2>
+                            Create your account
+                        </h2>
+
+                        <p>
+                            Choose your account type and
+                            start your Kemet journey.
+                        </p>
+
+                    </div>
+
+
+                    <div class="field-row">
+
+                        <div class="field">
+
+                            <label>
+                                FIRST NAME
+                            </label>
+
+                            <div class="input-box">
+
+                                <input
+                                    type="text"
+                                    id="firstName"
+                                    placeholder="First name"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                LAST NAME
+                            </label>
+
+                            <div class="input-box">
+
+                                <input
+                                    type="text"
+                                    id="lastName"
+                                    placeholder="Last name"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            EMAIL ADDRESS
+                        </label>
+
+                        <div class="input-box">
+
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                placeholder="you@example.com"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="role-title">
+                        CHOOSE ACCOUNT TYPE
+                    </div>
+
+
+                    <div class="roles">
+
+                        <div class="role">
+
+                            <input
+                                type="radio"
+                                name="accountType"
+                                id="customer"
+                                value="customer"
+                                checked>
+
+                            <label for="customer">
+
+                                <div class="role-icon">
+                                    ◇
+                                </div>
+
+                                <div class="role-text">
+
+                                    <strong>
+                                        Customer
+                                    </strong>
+
+                                    <span>
+                                        Shop, save and
+                                        manage orders.
+                                    </span>
+
+                                </div>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="role">
+
+                            <input
+                                type="radio"
+                                name="accountType"
+                                id="seller"
+                                value="seller">
+
+                            <label for="seller">
+
+                                <div class="role-icon">
+                                    ◆
+                                </div>
+
+                                <div class="role-text">
+
+                                    <strong>
+                                        Seller
+                                    </strong>
+
+                                    <span>
+                                        Sell products and
+                                        grow your store.
+                                    </span>
+
+                                </div>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="field-row">
+
+                        <div class="field">
+
+                            <label>
+                                PASSWORD
+                            </label>
+
+                            <div class="input-box">
+
+                                <input
+                                    type="password"
+                                    id="registerPassword"
+                                    placeholder="Create password"
+                                    required>
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-target="registerPassword">
+
+                                    ◉
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                CONFIRM PASSWORD
+                            </label>
+
+                            <div class="input-box">
+
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    placeholder="Repeat password"
+                                    required>
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-target="confirmPassword">
+
+                                    ◉
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="message"
+                        id="registerMessage">
+                    </div>
+
+
+                    <label class="check-line">
+
+                        <input
+                            type="checkbox"
+                            id="terms">
+
+                        <span>
+                            I agree to Kemet's
+                            <a href="#">Terms</a>
+                            and
+                            <a href="#">Privacy Policy</a>.
+                        </span>
+
+                    </label>
+
+
+                    <button
+                        type="submit"
+                        class="main-button"
+                        id="registerButton">
+
+                        <span>
+                            CREATE MY KEMET ACCOUNT
+                        </span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+
+                    <div class="secure-info">
+
+                        <div>
+                            <span>✓</span>
+                            Secure account
+                        </div>
+
+                        <div>
+                            <span>✓</span>
+                            Email verification
+                        </div>
+
+                        <div>
+                            <span>✓</span>
+                            Protected data
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+
+    <script>
+
+        /* ============================================
+           ELEMENTS
+        ============================================ */
+
+        const loginTab =
+            document.getElementById("loginTab");
+
+        const registerTab =
+            document.getElementById("registerTab");
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const registerForm =
+            document.getElementById("registerForm");
+
+        const loginMessage =
+            document.getElementById("loginMessage");
+
+        const registerMessage =
+            document.getElementById("registerMessage");
+
+
+        /* ============================================
+           SWITCH BETWEEN LOGIN / REGISTER
+        ============================================ */
+
+        loginTab.addEventListener("click", function () {
+
+            loginTab.classList.add("active");
+            registerTab.classList.remove("active");
+
+            loginForm.classList.add("active");
+            registerForm.classList.remove("active");
+
+            clearMessages();
+
+        });
+
+
+        registerTab.addEventListener("click", function () {
+
+            registerTab.classList.add("active");
+            loginTab.classList.remove("active");
+
+            registerForm.classList.add("active");
+            loginForm.classList.remove("active");
+
+            clearMessages();
+
+        });
+
+
+        /* ============================================
+           PASSWORD SHOW / HIDE
+        ============================================ */
+
+        document
+            .querySelectorAll(".password-toggle")
+            .forEach(function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const target =
+                            document.getElementById(
+                                button.dataset.target
+                            );
+
+                        if (target.type === "password") {
+
+                            target.type = "text";
+
+                            button.textContent = "◌";
+
+                        } else {
+
+                            target.type = "password";
+
+                            button.textContent = "◉";
+
+                        }
+
+                    }
+                );
+
+            });
+
+
+        /* ============================================
+           MESSAGE
+        ============================================ */
+
+        function showMessage(
+            element,
+            text,
+            type
+        ) {
+
+            element.textContent = text;
+
+            element.className =
+                "message show " + type;
+
+        }
+
+
+        function clearMessages() {
+
+            loginMessage.className = "message";
+            registerMessage.className = "message";
+
+            loginMessage.textContent = "";
+            registerMessage.textContent = "";
+
+        }
+
+
+        /* ============================================
+           LOGIN
+        ============================================ */
+
+        loginForm.addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const email =
+                    document.getElementById(
+                        "loginEmail"
+                    ).value.trim();
+
+                const password =
+                    document.getElementById(
+                        "loginPassword"
+                    ).value;
+
+
+                if (!email || !password) {
+
+                    showMessage(
+                        loginMessage,
+                        "Please enter your email and password.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                const button =
+                    document.getElementById(
+                        "loginButton"
+                    );
+
+
+                button.classList.add("loading");
+
+                button.innerHTML =
+                    `
+                    <span>CHECKING ACCOUNT...</span>
+                    <span class="spinner"></span>
+                    `;
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/api/auth/login",
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+                                    email: email,
+                                    password: password
+                                })
+                            }
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            data.message ||
+                            "Login failed."
+                        );
+
+                    }
+
+
+                    if (data.success) {
+
+                        showMessage(
+                            loginMessage,
+                            "Login successful. Welcome back to Kemet.",
+                            "success"
+                        );
+
+
+                        localStorage.setItem(
+                            "kemet_user",
+                            JSON.stringify(
+                                data.user
+                            )
+                        );
+
+
+                        setTimeout(
+                            function () {
+
+                                window.location.href =
+                                    "shop.html";
+
+                            },
+                            800
+                        );
+
+                    } else {
+
+                        throw new Error(
+                            data.message ||
+                            "Incorrect account details."
+                        );
+
+                    }
+
+                } catch (error) {
+
+                    showMessage(
+                        loginMessage,
+                        error.message ||
+                        "Unable to connect to the account server.",
+                        "error"
+                    );
+
+                    button.classList.remove(
+                        "loading"
+                    );
+
+                    button.innerHTML =
+                        `
+                        <span>
+                            SIGN IN TO KEMET
+                        </span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+                        `;
+
+                }
+
+            }
+        );
+
+
+        /* ============================================
+           REGISTER
+        ============================================ */
+
+        registerForm.addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+
+                const firstName =
+                    document.getElementById(
+                        "firstName"
+                    ).value.trim();
+
+                const lastName =
+                    document.getElementById(
+                        "lastName"
+                    ).value.trim();
+
+                const email =
+                    document.getElementById(
+                        "registerEmail"
+                    ).value.trim();
+
+                const password =
+                    document.getElementById(
+                        "registerPassword"
+                    ).value;
+
+                const confirmPassword =
+                    document.getElementById(
+                        "confirmPassword"
+                    ).value;
+
+                const terms =
+                    document.getElementById(
+                        "terms"
+                    ).checked;
+
+
+                const accountType =
+                    document.querySelector(
+                        'input[name="accountType"]:checked'
+                    ).value;
+
+
+                if (
+                    !firstName ||
+                    !lastName ||
+                    !email ||
+                    !password ||
+                    !confirmPassword
+                ) {
+
+                    showMessage(
+                        registerMessage,
+                        "Please complete all required fields.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                if (password.length < 8) {
+
+                    showMessage(
+                        registerMessage,
+                        "Password must contain at least 8 characters.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                if (
+                    password !==
+                    confirmPassword
+                ) {
+
+                    showMessage(
+                        registerMessage,
+                        "Passwords do not match.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                if (!terms) {
+
+                    showMessage(
+                        registerMessage,
+                        "Please accept the Terms and Privacy Policy.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                const button =
+                    document.getElementById(
+                        "registerButton"
+                    );
+
+
+                button.classList.add("loading");
+
+                button.innerHTML =
+                    `
+                    <span>
+                        CREATING YOUR ACCOUNT...
+                    </span>
+
+                    <span class="spinner"></span>
+                    `;
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/api/auth/register",
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+
+                                    firstName:
+                                        firstName,
+
+                                    lastName:
+                                        lastName,
+
+                                    email:
+                                        email,
+
+                                    password:
+                                        password,
+
+                                    accountType:
+                                        accountType
+
+                                })
+                            }
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            data.message ||
+                            "Registration failed."
+                        );
+
+                    }
+
+
+                    showMessage(
+                        registerMessage,
+                        "Account created successfully. Please check your email to verify your Kemet account.",
+                        "success"
+                    );
+
+
+                    button.classList.remove(
+                        "loading"
+                    );
+
+                    button.innerHTML =
+                        `
+                        <span>
+                            ACCOUNT CREATED ✓
+                        </span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+                        `;
+
+
+                    registerForm.reset();
+
+
+                } catch (error) {
+
+                    showMessage(
+                        registerMessage,
+                        error.message ||
+                        "Unable to connect to the account server.",
+                        "error"
+                    );
+
+
+                    button.classList.remove(
+                        "loading"
+                    );
+
+                    button.innerHTML =
+                        `
+                        <span>
+                            CREATE MY KEMET ACCOUNT
+                        </span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+                        `;
+
+                }
+
+            }
+        );
+
+
+        /* ============================================
+           GOOGLE
+        ============================================ */
+
+        document
+            .getElementById("googleButton")
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.href =
+                        "/api/auth/google";
+
+                }
+            );
+
+
+        /* ============================================
+           FACEBOOK
+        ============================================ */
+
+        document
+            .getElementById("facebookButton")
+            .addEventListener(
+                "click",
+                function () {
+
+                    window.location.href =
+                        "/api/auth/facebook";
+
+                }
+            );
+
+
+        /* ============================================
+           FORGOT PASSWORD
+        ============================================ */
+
+        document
+            .getElementById("forgotPassword")
+            .addEventListener(
+                "click",
+                function (event) {
+
+                    event.preventDefault();
+
+                    showMessage(
+                        loginMessage,
+                        "Password recovery will send a secure reset link to your email.",
+                        "success"
+                    );
+
+                }
+            );
+
+
+        /* ============================================
+           CHECK URL
+        ============================================ */
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        if (
+            params.get("mode") ===
+            "register"
+        ) {
+
+            registerTab.click();
+
+        }
+
+
+        /* ============================================
+           EMAIL VERIFICATION RESULT
+        ============================================ */
+
+        const verifiedStatus =
+            params.get("verified");
+
+        if (verifiedStatus === "success") {
+
+            showMessage(
+                loginMessage,
+                "Your email is verified. You can sign in now.",
+                "success"
+            );
+
+        } else if (verifiedStatus === "expired") {
+
+            showMessage(
+                loginMessage,
+                "That verification link has expired. Please register again.",
+                "error"
+            );
+
+        } else if (verifiedStatus === "error") {
+
+            showMessage(
+                loginMessage,
+                "That verification link is invalid.",
+                "error"
+            );
+
+        }
+
+
+        const socialStatus =
+            params.get("social");
+
+        if (socialStatus) {
+
+            showMessage(
+                loginMessage,
+                "Social sign-in isn't configured yet. Please use your email and password.",
+                "error"
+            );
+
+        }
+
+
+    </script>
+
+</body>
+
+</html>

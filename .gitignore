@@ -1,0 +1,6 @@
+node_modules/
+kemet.db
+kemet.db-shm
+kemet.db-wal
+emails-log/
+.env

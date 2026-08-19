@@ -1,0 +1,5842 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="KEMET customer account"
+    >
+
+    <title>KEMET | My Account</title>
+
+
+    <style>
+
+        /* =========================================================
+           ROOT
+        ========================================================= */
+
+        :root {
+
+            --black: #070707;
+            --black-2: #0b0b0a;
+            --black-3: #11110f;
+            --black-4: #171714;
+
+            --gold: #c7a45f;
+            --gold-light: #e4c980;
+            --gold-dark: #806638;
+
+            --white: #f2eee5;
+            --soft: #c8c1b5;
+            --muted: #777168;
+            --muted-2: #504c46;
+
+            --border: rgba(255,255,255,0.075);
+            --gold-border: rgba(199,164,95,0.30);
+
+            --green: #9aaa73;
+            --red: #c66c66;
+
+        }
+
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            color: var(--white);
+
+            background:
+
+                radial-gradient(
+                    circle at 90% 0%,
+                    rgba(199,164,95,0.075),
+                    transparent 28%
+                ),
+
+                radial-gradient(
+                    circle at 0% 60%,
+                    rgba(199,164,95,0.035),
+                    transparent 30%
+                ),
+
+                var(--black);
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            overflow-x: hidden;
+
+        }
+
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            z-index: -1;
+
+            background-image:
+
+                linear-gradient(
+                    rgba(255,255,255,0.012) 1px,
+                    transparent 1px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.012) 1px,
+                    transparent 1px
+                );
+
+            background-size: 75px 75px;
+
+        }
+
+
+        a {
+
+            color: inherit;
+
+            text-decoration: none;
+
+        }
+
+
+        button,
+        input,
+        select {
+
+            font-family: inherit;
+
+        }
+
+
+        button {
+
+            cursor: pointer;
+
+        }
+
+
+        /* =========================================================
+           TOP BAR
+        ========================================================= */
+
+        .top-bar {
+
+            height: 34px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-bottom:
+                1px solid var(--border);
+
+            color:
+                #615c53;
+
+            font-size: 7px;
+
+            letter-spacing: 2.5px;
+
+            text-transform: uppercase;
+
+            background:
+                rgba(8,8,8,0.8);
+
+        }
+
+
+        .top-bar strong {
+
+            margin-left: 7px;
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        /* =========================================================
+           HEADER
+        ========================================================= */
+
+        .header {
+
+            height: 82px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            border-bottom:
+                1px solid var(--border);
+
+            background:
+                rgba(7,7,7,0.91);
+
+            backdrop-filter:
+                blur(22px);
+
+            padding:
+                0 42px;
+
+        }
+
+
+        .header-inner {
+
+            max-width: 1500px;
+
+            height: 100%;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 32px;
+
+        }
+
+
+        /* =========================================================
+           LOGO
+        ========================================================= */
+
+        .logo {
+
+            min-width: 170px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+        }
+
+
+        .logo-symbol {
+
+            width: 42px;
+
+            height: 42px;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border:
+                1px solid var(--gold);
+
+            color:
+                var(--gold-light);
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 21px;
+
+        }
+
+
+        .logo-symbol::after {
+
+            content: "";
+
+            width: 5px;
+
+            height: 5px;
+
+            position: absolute;
+
+            right: -3px;
+
+            top: -3px;
+
+            background:
+                var(--gold);
+
+        }
+
+
+        .logo-name {
+
+            font-size: 17px;
+
+            letter-spacing: 6px;
+
+            font-weight: bold;
+
+        }
+
+
+        .logo-sub {
+
+            margin-top: 3px;
+
+            color:
+                #575249;
+
+            font-size: 6px;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        /* =========================================================
+           SEARCH
+        ========================================================= */
+
+        .search-box {
+
+            flex: 1;
+
+            max-width: 650px;
+
+            height: 43px;
+
+            position: relative;
+
+        }
+
+
+        .search-box input {
+
+            width: 100%;
+
+            height: 100%;
+
+            padding:
+                0 45px 0 16px;
+
+            outline: none;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            background:
+                rgba(255,255,255,0.025);
+
+            color:
+                var(--soft);
+
+            font-size: 9px;
+
+            transition: 0.25s;
+
+        }
+
+
+        .search-box input::placeholder {
+
+            color:
+                #514d46;
+
+        }
+
+
+        .search-box input:focus {
+
+            border-color:
+                var(--gold-border);
+
+            background:
+                rgba(199,164,95,0.025);
+
+        }
+
+
+        .search-icon {
+
+            position: absolute;
+
+            right: 15px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color:
+                var(--gold);
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================================
+           HEADER ACTIONS
+        ========================================================= */
+
+        .header-actions {
+
+            margin-left: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .header-action {
+
+            width: 42px;
+
+            height: 42px;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            color:
+                #918a7e;
+
+            transition: 0.25s;
+
+        }
+
+
+        .header-action:hover {
+
+            border-color:
+                var(--gold-border);
+
+            color:
+                var(--gold-light);
+
+            transform:
+                translateY(-2px);
+
+        }
+
+
+        .cart-count {
+
+            min-width: 15px;
+
+            height: 15px;
+
+            position: absolute;
+
+            right: -5px;
+
+            top: -5px;
+
+            padding: 0 4px;
+
+            border-radius: 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                var(--gold);
+
+            color:
+                #111;
+
+            font-size: 6px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* =========================================================
+           PAGE
+        ========================================================= */
+
+        .page {
+
+            width:
+                min(
+                    1450px,
+                    calc(100% - 50px)
+                );
+
+            margin: auto;
+
+            padding:
+                45px 0 100px;
+
+        }
+
+
+        /* =========================================================
+           BREADCRUMB
+        ========================================================= */
+
+        .breadcrumb {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color:
+                #57534b;
+
+            font-size: 8px;
+
+        }
+
+
+        .breadcrumb a:hover {
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        .breadcrumb .current {
+
+            color:
+                #999186;
+
+        }
+
+
+        .slash {
+
+            color:
+                var(--gold-dark);
+
+        }
+
+
+        /* =========================================================
+           ACCOUNT HERO
+        ========================================================= */
+
+        .account-hero {
+
+            margin-top: 38px;
+
+            padding:
+                35px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 7px;
+
+            background:
+
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(199,164,95,0.11),
+                    transparent 35%
+                ),
+
+                linear-gradient(
+                    120deg,
+                    rgba(255,255,255,0.025),
+                    rgba(255,255,255,0.008)
+                );
+
+        }
+
+
+        .account-hero::before {
+
+            content: "K";
+
+            position: absolute;
+
+            right: 35px;
+
+            bottom: -60px;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 240px;
+
+            color:
+                rgba(199,164,95,0.025);
+
+            pointer-events: none;
+
+        }
+
+
+        .hero-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+        }
+
+
+        /* =========================================================
+           AVATAR
+        ========================================================= */
+
+        .avatar {
+
+            width: 86px;
+
+            height: 86px;
+
+            flex-shrink: 0;
+
+            border:
+                1px solid var(--gold-border);
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(199,164,95,0.06);
+
+            color:
+                var(--gold-light);
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 29px;
+
+            box-shadow:
+                0 0 0 7px
+                rgba(199,164,95,0.025);
+
+        }
+
+
+        .hero-text small {
+
+            color:
+                var(--gold);
+
+            font-size: 7px;
+
+            letter-spacing: 3px;
+
+        }
+
+
+        .hero-text h1 {
+
+            margin-top: 9px;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-weight:
+                normal;
+
+            font-size:
+                clamp(
+                    30px,
+                    4vw,
+                    48px
+                );
+
+            letter-spacing:
+                -1px;
+
+        }
+
+
+        .hero-text p {
+
+            margin-top: 8px;
+
+            color:
+                #68625a;
+
+            font-size: 8px;
+
+        }
+
+
+        .verified {
+
+            margin-left: 8px;
+
+            color:
+                var(--green);
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            font-size: 7px;
+
+        }
+
+
+        /* =========================================================
+           HERO BUTTONS
+        ========================================================= */
+
+        .hero-actions {
+
+            margin-left: auto;
+
+            display: flex;
+
+            gap: 9px;
+
+        }
+
+
+        .hero-button {
+
+            height: 42px;
+
+            padding:
+                0 18px;
+
+            border-radius: 4px;
+
+            font-size: 7px;
+
+            letter-spacing: 1px;
+
+            transition: 0.25s;
+
+        }
+
+
+        .hero-button.primary {
+
+            border: none;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #ad8448,
+                    #dfc17b
+                );
+
+            color:
+                #111;
+
+            font-weight:
+                bold;
+
+        }
+
+
+        .hero-button.secondary {
+
+            border:
+                1px solid var(--border);
+
+            background:
+                transparent;
+
+            color:
+                #8c8579;
+
+        }
+
+
+        .hero-button:hover {
+
+            transform:
+                translateY(-2px);
+
+        }
+
+
+        /* =========================================================
+           MAIN ACCOUNT GRID
+        ========================================================= */
+
+        .account-layout {
+
+            margin-top: 28px;
+
+            display: grid;
+
+            grid-template-columns:
+                260px
+                minmax(0,1fr);
+
+            gap: 24px;
+
+            align-items: start;
+
+        }
+
+
+        /* =========================================================
+           SIDEBAR
+        ========================================================= */
+
+        .sidebar {
+
+            position: sticky;
+
+            top: 112px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 6px;
+
+            overflow: hidden;
+
+            background:
+                rgba(255,255,255,0.015);
+
+        }
+
+
+        .sidebar-title {
+
+            padding:
+                19px 18px;
+
+            border-bottom:
+                1px solid var(--border);
+
+            color:
+                var(--gold);
+
+            font-size: 7px;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .nav-item {
+
+            width: 100%;
+
+            min-height: 53px;
+
+            padding:
+                0 17px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            border: none;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.04);
+
+            background:
+                transparent;
+
+            color:
+                #777168;
+
+            text-align: left;
+
+            font-size: 8px;
+
+            transition: 0.25s;
+
+        }
+
+
+        .nav-item:last-child {
+
+            border-bottom: none;
+
+        }
+
+
+        .nav-item:hover {
+
+            background:
+                rgba(199,164,95,0.035);
+
+            color:
+                #bcb5a9;
+
+        }
+
+
+        .nav-item.active {
+
+            background:
+                rgba(199,164,95,0.07);
+
+            color:
+                var(--gold-light);
+
+            box-shadow:
+                inset 2px 0 0
+                var(--gold);
+
+        }
+
+
+        .nav-icon {
+
+            width: 27px;
+
+            height: 27px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            font-size: 9px;
+
+        }
+
+
+        .nav-item.active .nav-icon {
+
+            border-color:
+                var(--gold-border);
+
+        }
+
+
+        .nav-badge {
+
+            margin-left: auto;
+
+            min-width: 18px;
+
+            height: 18px;
+
+            padding: 0 5px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 20px;
+
+            background:
+                rgba(199,164,95,0.09);
+
+            color:
+                var(--gold-light);
+
+            font-size: 6px;
+
+        }
+
+
+        .logout-item {
+
+            color:
+                #8e5d59;
+
+        }
+
+
+        .logout-item:hover {
+
+            color:
+                #cf7770;
+
+            background:
+                rgba(198,108,102,0.035);
+
+        }
+
+
+        /* =========================================================
+           CONTENT
+        ========================================================= */
+
+        .content {
+
+            min-width: 0;
+
+        }
+
+
+        .content-section {
+
+            display: none;
+
+            animation:
+                sectionIn 0.3s ease;
+
+        }
+
+
+        .content-section.active {
+
+            display: block;
+
+        }
+
+
+        @keyframes sectionIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(8px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        .section-heading {
+
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .section-heading small {
+
+            display: block;
+
+            color:
+                var(--gold);
+
+            font-size: 7px;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .section-heading h2 {
+
+            margin-top: 7px;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 29px;
+
+            font-weight:
+                normal;
+
+        }
+
+
+        .section-heading p {
+
+            margin-top: 6px;
+
+            color:
+                #625d55;
+
+            font-size: 7px;
+
+        }
+
+
+        /* =========================================================
+           DASHBOARD CARDS
+        ========================================================= */
+
+        .stats-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap: 12px;
+
+        }
+
+
+        .stat-card {
+
+            min-height: 125px;
+
+            padding: 19px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 5px;
+
+            background:
+                rgba(255,255,255,0.014);
+
+            transition: 0.25s;
+
+        }
+
+
+        .stat-card:hover {
+
+            border-color:
+                rgba(199,164,95,0.18);
+
+            transform:
+                translateY(-2px);
+
+        }
+
+
+        .stat-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+
+        .stat-label {
+
+            color:
+                #625d55;
+
+            font-size: 7px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .stat-icon {
+
+            width: 29px;
+
+            height: 29px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        .stat-value {
+
+            margin-top: 19px;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 27px;
+
+        }
+
+
+        .stat-note {
+
+            margin-top: 4px;
+
+            color:
+                #5b574f;
+
+            font-size: 6px;
+
+        }
+
+
+        /* =========================================================
+           PANEL
+        ========================================================= */
+
+        .panel {
+
+            margin-top: 18px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 6px;
+
+            overflow: hidden;
+
+            background:
+                rgba(255,255,255,0.014);
+
+        }
+
+
+        .panel-header {
+
+            min-height: 62px;
+
+            padding:
+                0 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-bottom:
+                1px solid var(--border);
+
+        }
+
+
+        .panel-header h3 {
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-weight:
+                normal;
+
+            font-size: 17px;
+
+        }
+
+
+        .panel-link {
+
+            color:
+                var(--gold-light);
+
+            font-size: 7px;
+
+        }
+
+
+        .panel-link:hover {
+
+            text-decoration:
+                underline;
+
+        }
+
+
+        /* =========================================================
+           ORDER ROW
+        ========================================================= */
+
+        .order-row {
+
+            min-height: 82px;
+
+            padding:
+                14px 20px;
+
+            display: grid;
+
+            grid-template-columns:
+                100px
+                1fr
+                100px
+                90px;
+
+            gap: 15px;
+
+            align-items: center;
+
+            border-bottom:
+                1px solid var(--border);
+
+        }
+
+
+        .order-row:last-child {
+
+            border-bottom: none;
+
+        }
+
+
+        .order-id {
+
+            color:
+                var(--gold-light);
+
+            font-size: 8px;
+
+        }
+
+
+        .order-date {
+
+            margin-top: 5px;
+
+            color:
+                #57534c;
+
+            font-size: 6px;
+
+        }
+
+
+        .order-products {
+
+            color:
+                #aaa398;
+
+            font-size: 8px;
+
+        }
+
+
+        .order-total {
+
+            color:
+                #d0c9bc;
+
+            font-size: 8px;
+
+        }
+
+
+        .order-status {
+
+            width: max-content;
+
+            padding:
+                6px 9px;
+
+            border-radius: 20px;
+
+            font-size: 6px;
+
+            letter-spacing: 0.5px;
+
+        }
+
+
+        .status-delivered {
+
+            background:
+                rgba(154,170,115,0.08);
+
+            color:
+                var(--green);
+
+        }
+
+
+        .status-pending {
+
+            background:
+                rgba(199,164,95,0.08);
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        .status-cancelled {
+
+            background:
+                rgba(198,108,102,0.08);
+
+            color:
+                var(--red);
+
+        }
+
+
+        /* =========================================================
+           PROFILE FORM
+        ========================================================= */
+
+        .profile-card {
+
+            padding:
+                24px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 6px;
+
+            background:
+                rgba(255,255,255,0.014);
+
+        }
+
+
+        .profile-top {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+            padding-bottom:
+                23px;
+
+            margin-bottom:
+                23px;
+
+            border-bottom:
+                1px solid var(--border);
+
+        }
+
+
+        .profile-avatar {
+
+            width: 72px;
+
+            height: 72px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(199,164,95,0.06);
+
+            border:
+                1px solid var(--gold-border);
+
+            color:
+                var(--gold-light);
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 25px;
+
+        }
+
+
+        .profile-top h3 {
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-weight:
+                normal;
+
+            font-size: 20px;
+
+        }
+
+
+        .profile-top p {
+
+            margin-top: 5px;
+
+            color:
+                #5d5951;
+
+            font-size: 7px;
+
+        }
+
+
+        .edit-avatar {
+
+            margin-left: auto;
+
+            height: 36px;
+
+            padding:
+                0 13px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            background:
+                transparent;
+
+            color:
+                #858075;
+
+            font-size: 7px;
+
+        }
+
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2,1fr);
+
+            gap: 17px;
+
+        }
+
+
+        .field label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color:
+                #797268;
+
+            font-size: 7px;
+
+        }
+
+
+        .field input,
+        .field select {
+
+            width: 100%;
+
+            height: 45px;
+
+            padding:
+                0 13px;
+
+            outline: none;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            background:
+                rgba(255,255,255,0.018);
+
+            color:
+                #bbb4a8;
+
+            font-size: 8px;
+
+            transition: 0.25s;
+
+        }
+
+
+        .field input:focus,
+        .field select:focus {
+
+            border-color:
+                var(--gold-border);
+
+        }
+
+
+        .save-button {
+
+            height: 43px;
+
+            margin-top: 21px;
+
+            padding:
+                0 20px;
+
+            border: none;
+
+            border-radius: 4px;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #ad8448,
+                    #dfc17b
+                );
+
+            color:
+                #111;
+
+            font-size: 7px;
+
+            font-weight:
+                bold;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        /* =========================================================
+           SECURITY CARDS
+        ========================================================= */
+
+        .security-list {
+
+            display: grid;
+
+            gap: 12px;
+
+        }
+
+
+        .security-item {
+
+            padding:
+                20px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 5px;
+
+            background:
+                rgba(255,255,255,0.014);
+
+        }
+
+
+        .security-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border:
+                1px solid var(--gold-border);
+
+            border-radius: 50%;
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        .security-info {
+
+            flex: 1;
+
+        }
+
+
+        .security-info h3 {
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 15px;
+
+            font-weight:
+                normal;
+
+        }
+
+
+        .security-info p {
+
+            margin-top: 5px;
+
+            color:
+                #5c5850;
+
+            font-size: 7px;
+
+            line-height: 1.5;
+
+        }
+
+
+        .security-button {
+
+            height: 37px;
+
+            padding:
+                0 14px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 4px;
+
+            background:
+                transparent;
+
+            color:
+                #898276;
+
+            font-size: 7px;
+
+        }
+
+
+        .security-button:hover {
+
+            border-color:
+                var(--gold-border);
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        /* =========================================================
+           ADDRESS
+        ========================================================= */
+
+        .address-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2,1fr);
+
+            gap: 13px;
+
+        }
+
+
+        .address-card {
+
+            min-height: 170px;
+
+            padding:
+                20px;
+
+            position: relative;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 5px;
+
+            background:
+                rgba(255,255,255,0.014);
+
+        }
+
+
+        .address-card.default {
+
+            border-color:
+                var(--gold-border);
+
+        }
+
+
+        .default-label {
+
+            position: absolute;
+
+            right: 14px;
+
+            top: 14px;
+
+            padding:
+                5px 8px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(199,164,95,0.08);
+
+            color:
+                var(--gold-light);
+
+            font-size: 5px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .address-card h3 {
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 17px;
+
+            font-weight:
+                normal;
+
+        }
+
+
+        .address-card p {
+
+            margin-top: 11px;
+
+            color:
+                #656057;
+
+            font-size: 8px;
+
+            line-height: 1.8;
+
+        }
+
+
+        .address-actions {
+
+            position: absolute;
+
+            left: 20px;
+
+            bottom: 17px;
+
+            display: flex;
+
+            gap: 12px;
+
+        }
+
+
+        .address-actions button {
+
+            border: none;
+
+            background: none;
+
+            color:
+                #777168;
+
+            font-size: 7px;
+
+        }
+
+
+        .address-actions button:hover {
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        .add-address {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            border-style:
+                dashed;
+
+            color:
+                #625d55;
+
+            cursor:
+                pointer;
+
+            transition: 0.25s;
+
+        }
+
+
+        .add-address:hover {
+
+            border-color:
+                var(--gold-border);
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        .add-address-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 18px;
+
+        }
+
+
+        .add-address span {
+
+            margin-top: 9px;
+
+            font-size: 7px;
+
+        }
+
+
+        /* =========================================================
+           EMPTY WISHLIST
+        ========================================================= */
+
+        .empty-box {
+
+            min-height: 300px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 6px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-direction: column;
+
+            text-align: center;
+
+        }
+
+
+        .empty-icon {
+
+            width: 70px;
+
+            height: 70px;
+
+            border:
+                1px solid var(--gold-border);
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color:
+                var(--gold-light);
+
+            font-size: 24px;
+
+        }
+
+
+        .empty-box h3 {
+
+            margin-top: 18px;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 24px;
+
+            font-weight:
+                normal;
+
+        }
+
+
+        .empty-box p {
+
+            max-width: 350px;
+
+            margin-top: 8px;
+
+            color:
+                #5f5a52;
+
+            font-size: 7px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .empty-button {
+
+            height: 42px;
+
+            margin-top: 18px;
+
+            padding:
+                0 18px;
+
+            border: none;
+
+            border-radius: 4px;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #ad8448,
+                    #dfc17b
+                );
+
+            color:
+                #111;
+
+            font-size: 7px;
+
+            font-weight:
+                bold;
+
+        }
+
+
+        /* =========================================================
+           LANGUAGE
+        ========================================================= */
+
+        .language-card {
+
+            padding:
+                24px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 6px;
+
+            background:
+                rgba(255,255,255,0.014);
+
+        }
+
+
+        .language-option {
+
+            min-height: 70px;
+
+            padding:
+                0 17px;
+
+            margin-top: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+
+        }
+
+
+        .language-option:first-child {
+
+            margin-top: 0;
+
+        }
+
+
+        .language-option:hover,
+        .language-option.active {
+
+            border-color:
+                var(--gold-border);
+
+            background:
+                rgba(199,164,95,0.04);
+
+        }
+
+
+        .language-flag {
+
+            width: 38px;
+
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 50%;
+
+            font-size: 15px;
+
+        }
+
+
+        .language-info {
+
+            flex: 1;
+
+        }
+
+
+        .language-info strong {
+
+            display: block;
+
+            color:
+                #bdb6aa;
+
+            font-size: 9px;
+
+        }
+
+
+        .language-info span {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color:
+                #5d5951;
+
+            font-size: 7px;
+
+        }
+
+
+        .language-check {
+
+            color:
+                var(--gold-light);
+
+            opacity: 0;
+
+        }
+
+
+        .language-option.active
+        .language-check {
+
+            opacity: 1;
+
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+
+            margin-top: 50px;
+
+            padding:
+                30px 0;
+
+            border-top:
+                1px solid var(--border);
+
+            color:
+                #4f4b44;
+
+            font-size: 7px;
+
+            text-align: center;
+
+        }
+
+
+        footer strong {
+
+            color:
+                var(--gold-dark);
+
+            letter-spacing: 2px;
+
+        }
+
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+
+        .toast {
+
+            position: fixed;
+
+            right: 24px;
+
+            bottom: 24px;
+
+            z-index: 500;
+
+            min-width: 290px;
+
+            padding:
+                14px;
+
+            display: flex;
+
+            gap: 10px;
+
+            align-items: center;
+
+            border:
+                1px solid var(--gold-border);
+
+            border-radius: 5px;
+
+            background:
+                rgba(17,17,15,0.98);
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,0,0,0.5);
+
+            transform:
+                translateY(120px);
+
+            opacity: 0;
+
+            transition: 0.35s;
+
+        }
+
+
+        .toast.show {
+
+            transform:
+                translateY(0);
+
+            opacity: 1;
+
+        }
+
+
+        .toast-icon {
+
+            width: 30px;
+
+            height: 30px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(199,164,95,0.08);
+
+            color:
+                var(--gold-light);
+
+        }
+
+
+        .toast strong {
+
+            display: block;
+
+            color:
+                #d0c9bd;
+
+            font-size: 8px;
+
+        }
+
+
+        .toast span {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color:
+                #625d55;
+
+            font-size: 7px;
+
+        }
+
+
+        /* =========================================================
+           MODAL
+        ========================================================= */
+
+        .modal {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 600;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                rgba(0,0,0,0.78);
+
+            backdrop-filter:
+                blur(10px);
+
+        }
+
+
+        .modal.active {
+
+            display: flex;
+
+        }
+
+
+        .modal-box {
+
+            width:
+                min(
+                    440px,
+                    100%
+                );
+
+            padding:
+                30px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 6px;
+
+            background:
+                #11110f;
+
+            animation:
+                modalIn 0.25s ease;
+
+        }
+
+
+        @keyframes modalIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    scale(0.96);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    scale(1);
+
+            }
+
+        }
+
+
+        .modal-box h3 {
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 25px;
+
+            font-weight:
+                normal;
+
+        }
+
+
+        .modal-box p {
+
+            margin-top: 8px;
+
+            color:
+                #625d55;
+
+            font-size: 7px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .modal-buttons {
+
+            margin-top: 22px;
+
+            display: flex;
+
+            gap: 9px;
+
+        }
+
+
+        .modal-button {
+
+            height: 42px;
+
+            flex: 1;
+
+            border-radius: 4px;
+
+            font-size: 7px;
+
+        }
+
+
+        .modal-button.cancel {
+
+            border:
+                1px solid var(--border);
+
+            background:
+                transparent;
+
+            color:
+                #817a6e;
+
+        }
+
+
+        .modal-button.confirm {
+
+            border: none;
+
+            background:
+                linear-gradient(
+                    110deg,
+                    #ad8448,
+                    #dfc17b
+                );
+
+            color:
+                #111;
+
+            font-weight:
+                bold;
+
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 1100px) {
+
+            .search-box {
+
+                max-width: none;
+
+            }
+
+
+            .account-layout {
+
+                grid-template-columns:
+                    220px
+                    minmax(0,1fr);
+
+            }
+
+
+            .stats-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 850px) {
+
+            .header {
+
+                height: auto;
+
+                padding:
+                    13px 20px;
+
+            }
+
+
+            .header-inner {
+
+                flex-wrap: wrap;
+
+            }
+
+
+            .search-box {
+
+                order: 3;
+
+                flex-basis: 100%;
+
+            }
+
+
+            .account-layout {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .sidebar {
+
+                position: static;
+
+                display: grid;
+
+                grid-template-columns:
+                    repeat(4,1fr);
+
+            }
+
+
+            .sidebar-title {
+
+                display: none;
+
+            }
+
+
+            .nav-item {
+
+                min-height: 58px;
+
+                justify-content: center;
+
+                flex-direction: column;
+
+                gap: 4px;
+
+                padding: 7px;
+
+                font-size: 6px;
+
+            }
+
+
+            .nav-item.active {
+
+                box-shadow:
+                    inset 0 -2px 0
+                    var(--gold);
+
+            }
+
+
+            .nav-badge {
+
+                display: none;
+
+            }
+
+
+            .hero-content {
+
+                flex-wrap: wrap;
+
+            }
+
+
+            .hero-actions {
+
+                width: 100%;
+
+                margin-left: 0;
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .page {
+
+                width:
+                    calc(100% - 24px);
+
+                padding-top:
+                    28px;
+
+            }
+
+
+            .header {
+
+                padding:
+                    12px;
+
+            }
+
+
+            .logo {
+
+                min-width:
+                    auto;
+
+            }
+
+
+            .logo-name,
+            .logo-sub {
+
+                display: none;
+
+            }
+
+
+            .header-actions {
+
+                gap: 5px;
+
+            }
+
+
+            .header-action {
+
+                width: 38px;
+
+                height: 38px;
+
+            }
+
+
+            .account-hero {
+
+                padding:
+                    24px 18px;
+
+            }
+
+
+            .hero-content {
+
+                align-items:
+                    flex-start;
+
+                flex-direction:
+                    column;
+
+            }
+
+
+            .hero-actions {
+
+                flex-direction:
+                    column;
+
+            }
+
+
+            .hero-button {
+
+                width: 100%;
+
+            }
+
+
+            .sidebar {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+
+            }
+
+
+            .stats-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .form-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .address-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .order-row {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+                gap: 8px;
+
+            }
+
+
+            .order-total {
+
+                grid-column:
+                    1;
+
+            }
+
+
+            .order-status {
+
+                grid-column:
+                    2;
+
+                justify-self:
+                    end;
+
+            }
+
+
+            .security-item {
+
+                align-items:
+                    flex-start;
+
+                flex-wrap:
+                    wrap;
+
+            }
+
+
+            .security-button {
+
+                margin-left:
+                    57px;
+
+            }
+
+
+            .toast {
+
+                left: 12px;
+
+                right: 12px;
+
+                min-width: 0;
+
+                bottom: 12px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         TOP BAR
+    ========================================================= -->
+
+    <div class="top-bar">
+
+        KEMET CUSTOMER SPACE
+
+        <strong>
+            SHOP WITH CONFIDENCE
+        </strong>
+
+    </div>
+
+
+    <!-- =========================================================
+         HEADER
+    ========================================================= -->
+
+    <header class="header">
+
+        <div class="header-inner">
+
+
+            <a
+                href="index.html"
+                class="logo"
+            >
+
+                <div class="logo-symbol">
+                    K
+                </div>
+
+                <div>
+
+                    <div class="logo-name">
+                        KEMET
+                    </div>
+
+                    <div class="logo-sub">
+                        MODERN MARKETPLACE
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search products, brands and categories..."
+                >
+
+                <span class="search-icon">
+                    ⌕
+                </span>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="header-action language-action"
+                    id="languageButton"
+                    aria-label="Change language">
+
+                    <span>
+                        EN
+                    </span>
+
+                </button>
+
+
+
+
+                <a
+                    href="shop.html"
+                    class="header-action"
+                    title="Shop"
+                >
+                    ◇
+                </a>
+
+
+                <a
+                    href="cart.html"
+                    class="header-action"
+                    title="Cart"
+                >
+
+                    🛒
+
+                    <span
+                        class="cart-count"
+                        id="cartCount"
+                    >
+                        0
+                    </span>
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================= -->
+
+    <main class="page">
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <span class="slash">
+                /
+            </span>
+
+            <span class="current">
+                My Account
+            </span>
+
+        </div>
+
+
+        <!-- =====================================================
+             ACCOUNT HERO
+        ===================================================== -->
+
+        <section class="account-hero">
+
+            <div class="hero-content">
+
+
+                <div
+                    class="avatar"
+                    id="heroAvatar"
+                >
+                    K
+                </div>
+
+
+                <div class="hero-text">
+
+                    <small>
+                        WELCOME BACK
+                    </small>
+
+                    <h1>
+
+                        Hello,
+                        <span id="heroName">
+                            Customer
+                        </span>
+
+                        <span class="verified">
+                            ✓ VERIFIED
+                        </span>
+
+                    </h1>
+
+                    <p id="heroEmail">
+                        Your KEMET account
+
+                    </p>
+
+                </div>
+
+
+                <div class="hero-actions">
+
+                    <a
+                        href="shop.html"
+                        class="hero-button primary"
+                    >
+                        CONTINUE SHOPPING
+                    </a>
+
+                    <button
+                        class="hero-button secondary"
+                        id="logoutButton"
+                    >
+                        LOG OUT
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             ACCOUNT LAYOUT
+        ===================================================== -->
+
+        <section class="account-layout">
+
+
+            <!-- =================================================
+                 SIDEBAR
+            ================================================= -->
+
+            <aside class="sidebar">
+
+
+                <div class="sidebar-title">
+                    ACCOUNT CENTER
+                </div>
+
+
+                <button
+                    class="nav-item active"
+                    data-section="overview"
+                >
+
+                    <span class="nav-icon">
+                        ◈
+                    </span>
+
+                    Overview
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-section="orders"
+                >
+
+                    <span class="nav-icon">
+                        □
+                    </span>
+
+                    Orders
+
+                    <span
+                        class="nav-badge"
+                        id="orderBadge"
+                    >
+                        0
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-section="profile"
+                >
+
+                    <span class="nav-icon">
+                        ◎
+                    </span>
+
+                    Profile
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-section="addresses"
+                >
+
+                    <span class="nav-icon">
+                        ⌖
+                    </span>
+
+                    Addresses
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-section="wishlist"
+                >
+
+                    <span class="nav-icon">
+                        ♡
+                    </span>
+
+                    Wishlist
+
+                    <span
+                        class="nav-badge"
+                        id="wishlistBadge"
+                    >
+                        0
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-section="security"
+                >
+
+                    <span class="nav-icon">
+                        ◉
+                    </span>
+
+                    Security
+
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-section="language"
+                >
+
+                    <span class="nav-icon">
+                        文
+                    </span>
+
+                    Language
+
+                </button>
+
+
+                <button
+                    class="nav-item logout-item"
+                    id="sidebarLogout"
+                >
+
+                    <span class="nav-icon">
+                        ↪
+                    </span>
+
+                    Log out
+
+                </button>
+
+            </aside>
+
+
+            <!-- =================================================
+                 CONTENT
+            ================================================= -->
+
+            <div class="content">
+
+
+                <!-- =================================================
+                     OVERVIEW
+                ================================================= -->
+
+                <section
+                    class="content-section active"
+                    id="overview"
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <small>
+                                ACCOUNT OVERVIEW
+                            </small>
+
+                            <h2>
+                                Your KEMET space
+                            </h2>
+
+                            <p>
+                                Everything important about your shopping activity.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stats-grid">
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-top">
+
+                                <span class="stat-label">
+                                    ORDERS
+                                </span>
+
+                                <span class="stat-icon">
+                                    □
+                                </span>
+
+                            </div>
+
+                            <div
+                                class="stat-value"
+                                id="statOrders"
+                            >
+                                0
+                            </div>
+
+                            <div class="stat-note">
+                                Total orders
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-top">
+
+                                <span class="stat-label">
+                                    WISHLIST
+                                </span>
+
+                                <span class="stat-icon">
+                                    ♡
+                                </span>
+
+                            </div>
+
+                            <div
+                                class="stat-value"
+                                id="statWishlist"
+                            >
+                                0
+                            </div>
+
+                            <div class="stat-note">
+                                Saved products
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-top">
+
+                                <span class="stat-label">
+                                    ADDRESSES
+                                </span>
+
+                                <span class="stat-icon">
+                                    ⌖
+                                </span>
+
+                            </div>
+
+                            <div
+                                class="stat-value"
+                                id="statAddresses"
+                            >
+                                1
+                            </div>
+
+                            <div class="stat-note">
+                                Saved addresses
+                            </div>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-top">
+
+                                <span class="stat-label">
+                                    ACCOUNT
+                                </span>
+
+                                <span class="stat-icon">
+                                    ✓
+                                </span>
+
+                            </div>
+
+                            <div
+                                class="stat-value"
+                                style="font-size:20px;"
+                            >
+                                ACTIVE
+                            </div>
+
+                            <div class="stat-note">
+                                Account status
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RECENT ORDERS -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>
+                                Recent orders
+                            </h3>
+
+                            <button
+                                class="panel-link"
+                                data-open-section="orders"
+                            >
+                                VIEW ALL
+                            </button>
+
+                        </div>
+
+
+                        <div id="recentOrders">
+
+                            <div
+                                class="empty-box"
+                                style="
+                                    min-height:220px;
+                                    border:none;
+                                    border-radius:0;
+                                "
+                            >
+
+                                <div class="empty-icon">
+                                    □
+                                </div>
+
+                                <h3 style="font-size:20px;">
+                                    No orders yet
+                                </h3>
+
+                                <p>
+                                    Your completed KEMET orders will appear here.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     ORDERS
+                ================================================= -->
+
+                <section
+                    class="content-section"
+                    id="orders"
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <small>
+                                ORDER HISTORY
+                            </small>
+
+                            <h2>
+                                Your orders
+                            </h2>
+
+                            <p>
+                                Track and review everything you've purchased.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="panel"
+                        id="allOrders"
+                    >
+
+                        <div class="panel-header">
+
+                            <h3>
+                                All orders
+                            </h3>
+
+                            <span
+                                class="panel-link"
+                                id="ordersCountText"
+                            >
+                                0 ORDERS
+                            </span>
+
+                        </div>
+
+
+                        <div id="ordersList">
+
+                            <div
+                                class="empty-box"
+                                style="
+                                    min-height:300px;
+                                    border:none;
+                                    border-radius:0;
+                                "
+                            >
+
+                                <div class="empty-icon">
+                                    □
+                                </div>
+
+                                <h3>
+                                    No orders yet
+                                </h3>
+
+                                <p>
+                                    Once you place an order,
+                                    it will be shown here.
+                                </p>
+
+                                <a
+                                    href="shop.html"
+                                    class="empty-button"
+                                >
+                                    START SHOPPING
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     PROFILE
+                ================================================= -->
+
+                <section
+                    class="content-section"
+                    id="profile"
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <small>
+                                PERSONAL INFORMATION
+                            </small>
+
+                            <h2>
+                                Your profile
+                            </h2>
+
+                            <p>
+                                Manage your basic account information.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-card">
+
+
+                        <div class="profile-top">
+
+                            <div
+                                class="profile-avatar"
+                                id="profileAvatar"
+                            >
+                                K
+                            </div>
+
+
+                            <div>
+
+                                <h3 id="profileName">
+                                    Customer
+                                </h3>
+
+                                <p id="profileEmail">
+                                    customer@example.com
+                                </p>
+
+                            </div>
+
+
+                            <button
+                                class="edit-avatar"
+                                id="avatarButton"
+                            >
+                                CHANGE PHOTO
+                            </button>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+
+                            <div class="field">
+
+                                <label>
+                                    First name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="profileFirstName"
+                                    placeholder="First name"
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Last name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="profileLastName"
+                                    placeholder="Last name"
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Email address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="profileEmailInput"
+                                    placeholder="Email"
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Phone number
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="profilePhone"
+                                    placeholder="Phone"
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    Governorate
+                                </label>
+
+                                <select
+                                    id="profileGovernorate"
+                                >
+
+                                    <option>
+                                        Cairo
+                                    </option>
+
+                                    <option>
+                                        Giza
+                                    </option>
+
+                                    <option>
+                                        Alexandria
+                                    </option>
+
+                                    <option>
+                                        Kafr El Sheikh
+                                    </option>
+
+                                    <option>
+                                        Dakahlia
+                                    </option>
+
+                                    <option>
+                                        Gharbia
+                                    </option>
+
+                                    <option>
+                                        Sharqia
+                                    </option>
+
+                                    <option>
+                                        Beheira
+                                    </option>
+
+                                    <option>
+                                        Other
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label>
+                                    City
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="profileCity"
+                                    placeholder="City"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            class="save-button"
+                            id="saveProfile"
+                        >
+                            SAVE CHANGES
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     ADDRESSES
+                ================================================= -->
+
+                <section
+                    class="content-section"
+                    id="addresses"
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <small>
+                                DELIVERY
+                            </small>
+
+                            <h2>
+                                Your addresses
+                            </h2>
+
+                            <p>
+                                Save addresses to make checkout faster.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="address-grid">
+
+
+                        <div class="address-card default">
+
+                            <span class="default-label">
+                                DEFAULT
+                            </span>
+
+                            <h3>
+                                Main address
+                            </h3>
+
+                            <p id="defaultAddress">
+
+                                Your saved delivery address
+                                will appear here.
+
+                            </p>
+
+
+                            <div class="address-actions">
+
+                                <button
+                                    id="editAddress"
+                                >
+                                    Edit
+                                </button>
+
+                                <button
+                                    id="removeAddress"
+                                >
+                                    Remove
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="address-card add-address"
+                            id="addAddress"
+                        >
+
+                            <div class="add-address-icon">
+                                +
+                            </div>
+
+                            <span>
+                                ADD NEW ADDRESS
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     WISHLIST
+                ================================================= -->
+
+                <section
+                    class="content-section"
+                    id="wishlist"
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <small>
+                                SAVED PRODUCTS
+                            </small>
+
+                            <h2>
+                                Your wishlist
+                            </h2>
+
+                            <p>
+                                Products you don't want to forget.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="empty-box"
+                        id="wishlistContent"
+                    >
+
+                        <div class="empty-icon">
+                            ♡
+                        </div>
+
+                        <h3>
+                            Your wishlist is waiting
+                        </h3>
+
+                        <p>
+                            Save products while browsing KEMET
+                            and they'll appear here.
+                        </p>
+
+                        <a
+                            href="shop.html"
+                            class="empty-button"
+                        >
+                            DISCOVER PRODUCTS
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     SECURITY
+                ================================================= -->
+
+                <section
+                    class="content-section"
+                    id="security"
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <small>
+                                ACCOUNT SECURITY
+                            </small>
+
+                            <h2>
+                                Security
+                            </h2>
+
+                            <p>
+                                Keep your KEMET account protected.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="security-list">
+
+
+                        <div class="security-item">
+
+                            <div class="security-icon">
+                                🔒
+                            </div>
+
+                            <div class="security-info">
+
+                                <h3>
+                                    Password
+                                </h3>
+
+                                <p>
+                                    Your password is protected and
+                                    should never be shared with anyone.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="security-button"
+                                data-security="password"
+                            >
+                                CHANGE PASSWORD
+                            </button>
+
+                        </div>
+
+
+                        <div class="security-item">
+
+                            <div class="security-icon">
+                                ✓
+                            </div>
+
+                            <div class="security-info">
+
+                                <h3>
+                                    Email verification
+                                </h3>
+
+                                <p>
+                                    Your account email verification
+                                    status will be managed by KEMET authentication.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="security-button"
+                                data-security="email"
+                            >
+                                VERIFIED
+                            </button>
+
+                        </div>
+
+
+                        <div class="security-item">
+
+                            <div class="security-icon">
+                                ◉
+                            </div>
+
+                            <div class="security-info">
+
+                                <h3>
+                                    Login sessions
+                                </h3>
+
+                                <p>
+                                    Review active sessions and sign out
+                                    from devices when this feature is connected
+                                    to the backend.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="security-button"
+                                data-security="sessions"
+                            >
+                                MANAGE
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================================
+                     LANGUAGE
+                ================================================= -->
+
+                <section
+                    class="content-section"
+                    id="language"
+                >
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <small>
+                                EXPERIENCE
+                            </small>
+
+                            <h2>
+                                Language
+                            </h2>
+
+                            <p>
+                                Choose how KEMET should appear to you.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="language-card">
+
+
+                        <div
+                            class="language-option active"
+                            data-language="en"
+                        >
+
+                            <div class="language-flag">
+                                EN
+                            </div>
+
+                            <div class="language-info">
+
+                                <strong>
+                                    English
+                                </strong>
+
+                                <span>
+                                    English interface
+                                </span>
+
+                            </div>
+
+                            <div class="language-check">
+                                ✓
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="language-option"
+                            data-language="ar"
+                        >
+
+                            <div class="language-flag">
+                                ع
+                            </div>
+
+                            <div class="language-info">
+
+                                <strong>
+                                    العربية
+                                </strong>
+
+                                <span>
+                                    واجهة كيميت باللغة العربية
+                                </span>
+
+                            </div>
+
+                            <div class="language-check">
+                                ✓
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            <strong>
+                KEMET
+            </strong>
+
+            &nbsp; — &nbsp;
+
+            Modern Marketplace
+
+        </footer>
+
+    </main>
+
+
+    <!-- =========================================================
+         LOGOUT MODAL
+    ========================================================= -->
+
+    <div
+        class="modal"
+        id="logoutModal"
+    >
+
+        <div class="modal-box">
+
+            <h3>
+                Sign out of KEMET?
+            </h3>
+
+            <p>
+                You'll need to sign in again the next time
+                you want to access your customer account.
+            </p>
+
+            <div class="modal-buttons">
+
+                <button
+                    class="modal-button cancel"
+                    id="cancelLogout"
+                >
+                    CANCEL
+                </button>
+
+                <button
+                    class="modal-button confirm"
+                    id="confirmLogout"
+                >
+                    LOG OUT
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         TOAST
+    ========================================================= -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <div class="toast-icon">
+            ✓
+        </div>
+
+        <div>
+
+            <strong id="toastTitle">
+                KEMET
+            </strong>
+
+            <span id="toastMessage">
+                Done.
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================= -->
+
+    <script src="script.js"></script>
+
+
+    <script>
+
+        /* =========================================================
+           STORAGE KEYS
+        ========================================================= */
+
+        const USER_KEY =
+            "kemet_current_user";
+
+        const ORDERS_KEY =
+            "kemet_orders";
+
+        const CART_KEY =
+            "kemet_cart";
+
+        const WISHLIST_KEY =
+            "kemet_wishlist";
+
+        const ADDRESS_KEY =
+            "kemet_address";
+
+        const LANGUAGE_KEY =
+            "kemet_language";
+
+
+        /* =========================================================
+           ELEMENTS
+        ========================================================= */
+
+        const navItems =
+            document.querySelectorAll(
+                ".nav-item[data-section]"
+            );
+
+        const sections =
+            document.querySelectorAll(
+                ".content-section"
+            );
+
+        const logoutModal =
+            document.getElementById(
+                "logoutModal"
+            );
+
+
+        /* =========================================================
+           ESCAPE HTML
+        ========================================================= */
+
+        function escapeHtml(
+            value
+        ) {
+
+            if (
+                value === null ||
+                value === undefined
+            ) {
+
+                return "";
+
+            }
+
+
+            return String(value)
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+
+        }
+
+
+        /* =========================================================
+           READ JSON
+        ========================================================= */
+
+        function readJSON(
+            key,
+            fallback
+        ) {
+
+            try {
+
+                const data =
+                    JSON.parse(
+                        localStorage.getItem(
+                            key
+                        )
+                    );
+
+
+                return data ?? fallback;
+
+            } catch (
+                error
+            ) {
+
+                return fallback;
+
+            }
+
+        }
+
+
+        /* =========================================================
+           USER
+        ========================================================= */
+
+        function getUser() {
+
+            return readJSON(
+                USER_KEY,
+                null
+            );
+
+        }
+
+
+        /* =========================================================
+           CHECK AUTH
+        ========================================================= */
+
+        function checkAuthentication() {
+
+            const user =
+                getUser();
+
+
+            /*
+                This is intentionally checking the
+                current account state.
+
+                Later the backend session/token
+                will become the real source of truth.
+            */
+
+            if (!user) {
+
+                window.location.href =
+                    "auth.html";
+
+                return false;
+
+            }
+
+
+            return true;
+
+        }
+
+
+        /* =========================================================
+           USER DISPLAY
+        ========================================================= */
+
+        function loadUser() {
+
+            const user =
+                getUser();
+
+
+            if (!user) {
+                return;
+            }
+
+
+            const firstName =
+                user.firstName ||
+                user.name ||
+                "Customer";
+
+
+            const lastName =
+                user.lastName ||
+                "";
+
+
+            const fullName =
+                (
+                    firstName +
+                    " " +
+                    lastName
+                ).trim();
+
+
+            const email =
+                user.email ||
+                "customer@example.com";
+
+
+            document.getElementById(
+                "heroName"
+            ).textContent =
+                firstName;
+
+
+            document.getElementById(
+                "heroEmail"
+            ).textContent =
+                email;
+
+
+            document.getElementById(
+                "profileName"
+            ).textContent =
+                fullName;
+
+
+            document.getElementById(
+                "profileEmail"
+            ).textContent =
+                email;
+
+
+            document.getElementById(
+                "profileFirstName"
+            ).value =
+                firstName;
+
+
+            document.getElementById(
+                "profileLastName"
+            ).value =
+                lastName;
+
+
+            document.getElementById(
+                "profileEmailInput"
+            ).value =
+                email;
+
+
+            document.getElementById(
+                "profilePhone"
+            ).value =
+                user.phone ||
+                "";
+
+
+            document.getElementById(
+                "profileCity"
+            ).value =
+                user.city ||
+                "";
+
+
+            if (
+                user.governorate
+            ) {
+
+                document.getElementById(
+                    "profileGovernorate"
+                ).value =
+                    user.governorate;
+
+            }
+
+
+            const letter =
+                fullName
+                    .charAt(0)
+                    .toUpperCase() ||
+                "K";
+
+
+            document.getElementById(
+                "heroAvatar"
+            ).textContent =
+                letter;
+
+
+            document.getElementById(
+                "profileAvatar"
+            ).textContent =
+                letter;
+
+        }
+
+
+        /* =========================================================
+           CART COUNT
+        ========================================================= */
+
+        function updateCartCount() {
+
+            const cart =
+                readJSON(
+                    CART_KEY,
+                    []
+                );
+
+
+            let count = 0;
+
+
+            if (
+                Array.isArray(cart)
+            ) {
+
+                cart.forEach(
+                    function (
+                        item
+                    ) {
+
+                        count +=
+                            Number(
+                                item.quantity ||
+                                1
+                            );
+
+                    }
+                );
+
+            }
+
+
+            document.getElementById(
+                "cartCount"
+            ).textContent =
+                count > 99
+                    ? "99+"
+                    : count;
+
+        }
+
+
+        /* =========================================================
+           ORDERS
+        ========================================================= */
+
+        function loadOrders() {
+
+            const orders =
+                readJSON(
+                    ORDERS_KEY,
+                    []
+                );
+
+
+            const safeOrders =
+                Array.isArray(
+                    orders
+                )
+                    ? orders
+                    : [];
+
+
+            document.getElementById(
+                "statOrders"
+            ).textContent =
+                safeOrders.length;
+
+
+            document.getElementById(
+                "orderBadge"
+            ).textContent =
+                safeOrders.length;
+
+
+            document.getElementById(
+                "ordersCountText"
+            ).textContent =
+                safeOrders.length +
+                (
+                    safeOrders.length === 1
+                        ? " ORDER"
+                        : " ORDERS"
+                );
+
+
+            renderRecentOrders(
+                safeOrders
+            );
+
+
+            renderAllOrders(
+                safeOrders
+            );
+
+        }
+
+
+        /* =========================================================
+           ORDER STATUS
+        ========================================================= */
+
+        function getStatusClass(
+            status
+        ) {
+
+            if (
+                status ===
+                "delivered"
+            ) {
+
+                return "status-delivered";
+
+            }
+
+
+            if (
+                status ===
+                "cancelled"
+            ) {
+
+                return "status-cancelled";
+
+            }
+
+
+            return "status-pending";
+
+        }
+
+
+        function getStatusText(
+            status
+        ) {
+
+            if (
+                status ===
+                "delivered"
+            ) {
+
+                return "DELIVERED";
+
+            }
+
+
+            if (
+                status ===
+                "cancelled"
+            ) {
+
+                return "CANCELLED";
+
+            }
+
+
+            return "PENDING";
+
+        }
+
+
+        /* =========================================================
+           FORMAT DATE
+        ========================================================= */
+
+        function formatDate(
+            value
+        ) {
+
+            if (!value) {
+
+                return "Recently";
+
+            }
+
+
+            const date =
+                new Date(
+                    value
+                );
+
+
+            if (
+                Number.isNaN(
+                    date.getTime()
+                )
+            ) {
+
+                return "Recently";
+
+            }
+
+
+            return date.toLocaleDateString(
+                "en-EG",
+                {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           RENDER RECENT ORDERS
+        ========================================================= */
+
+        function renderRecentOrders(
+            orders
+        ) {
+
+            const container =
+                document.getElementById(
+                    "recentOrders"
+                );
+
+
+            if (
+                orders.length === 0
+            ) {
+
+                container.innerHTML = `
+
+                    <div
+                        class="empty-box"
+                        style="
+                            min-height:220px;
+                            border:none;
+                            border-radius:0;
+                        "
+                    >
+
+                        <div class="empty-icon">
+                            □
+                        </div>
+
+                        <h3 style="font-size:20px;">
+                            No orders yet
+                        </h3>
+
+                        <p>
+                            Your completed KEMET orders will appear here.
+                        </p>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            const recent =
+                orders
+                    .slice()
+                    .reverse()
+                    .slice(
+                        0,
+                        4
+                    );
+
+
+            container.innerHTML =
+                recent
+                    .map(
+                        function (
+                            order
+                        ) {
+
+                            const items =
+                                Array.isArray(
+                                    order.items
+                                )
+                                    ? order.items
+                                    : [];
+
+
+                            const names =
+                                items
+                                    .slice(
+                                        0,
+                                        2
+                                    )
+                                    .map(
+                                        item =>
+                                            escapeHtml(
+                                                item.name ||
+                                                "Product"
+                                            )
+                                    )
+                                    .join(
+                                        ", "
+                                    );
+
+
+                            return `
+
+                                <div class="order-row">
+
+                                    <div>
+
+                                        <div class="order-id">
+                                            ${escapeHtml(
+                                                order.id ||
+                                                "KMT-ORDER"
+                                            )}
+                                        </div>
+
+                                        <div class="order-date">
+                                            ${formatDate(
+                                                order.createdAt
+                                            )}
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="order-products">
+
+                                        ${
+                                            names ||
+                                            "KEMET order"
+                                        }
+
+                                        ${
+                                            items.length > 2
+                                                ? " + " +
+                                                  (
+                                                      items.length - 2
+                                                  ) +
+                                                  " more"
+                                                : ""
+                                        }
+
+                                    </div>
+
+
+                                    <div class="order-total">
+
+                                        ${Number(
+                                            order.total ||
+                                            0
+                                        ).toLocaleString(
+                                            "en-EG"
+                                        )}
+                                        EGP
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <span
+                                            class="
+                                                order-status
+                                                ${getStatusClass(
+                                                    order.status
+                                                )}
+                                            "
+                                        >
+
+                                            ${getStatusText(
+                                                order.status
+                                            )}
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            `;
+
+                        }
+                    )
+                    .join("");
+
+        }
+
+
+        /* =========================================================
+           RENDER ALL ORDERS
+        ========================================================= */
+
+        function renderAllOrders(
+            orders
+        ) {
+
+            const container =
+                document.getElementById(
+                    "ordersList"
+                );
+
+
+            if (
+                orders.length === 0
+            ) {
+
+                container.innerHTML = `
+
+                    <div
+                        class="empty-box"
+                        style="
+                            min-height:300px;
+                            border:none;
+                            border-radius:0;
+                        "
+                    >
+
+                        <div class="empty-icon">
+                            □
+                        </div>
+
+                        <h3>
+                            No orders yet
+                        </h3>
+
+                        <p>
+                            Once you place an order,
+                            it will be shown here.
+                        </p>
+
+                        <a
+                            href="shop.html"
+                            class="empty-button"
+                        >
+                            START SHOPPING
+                        </a>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            container.innerHTML =
+                orders
+                    .slice()
+                    .reverse()
+                    .map(
+                        function (
+                            order
+                        ) {
+
+                            const items =
+                                Array.isArray(
+                                    order.items
+                                )
+                                    ? order.items
+                                    : [];
+
+
+                            const names =
+                                items
+                                    .map(
+                                        item =>
+                                            escapeHtml(
+                                                item.name ||
+                                                "KEMET Product"
+                                            )
+                                    )
+                                    .join(
+                                        ", "
+                                    );
+
+
+                            return `
+
+                                <div class="order-row">
+
+                                    <div>
+
+                                        <div class="order-id">
+                                            ${escapeHtml(
+                                                order.id ||
+                                                "KMT-ORDER"
+                                            )}
+                                        </div>
+
+                                        <div class="order-date">
+                                            ${formatDate(
+                                                order.createdAt
+                                            )}
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="order-products">
+
+                                        ${names || "KEMET order"}
+
+                                    </div>
+
+
+                                    <div class="order-total">
+
+                                        ${Number(
+                                            order.total ||
+                                            0
+                                        ).toLocaleString(
+                                            "en-EG"
+                                        )}
+                                        EGP
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <span
+                                            class="
+                                                order-status
+                                                ${getStatusClass(
+                                                    order.status
+                                                )}
+                                            "
+                                        >
+
+                                            ${getStatusText(
+                                                order.status
+                                            )}
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            `;
+
+                        }
+                    )
+                    .join("");
+
+        }
+
+
+        /* =========================================================
+           WISHLIST
+        ========================================================= */
+
+        function loadWishlist() {
+
+            const wishlist =
+                readJSON(
+                    WISHLIST_KEY,
+                    []
+                );
+
+
+            const safeWishlist =
+                Array.isArray(
+                    wishlist
+                )
+                    ? wishlist
+                    : [];
+
+
+            document.getElementById(
+                "statWishlist"
+            ).textContent =
+                safeWishlist.length;
+
+
+            document.getElementById(
+                "wishlistBadge"
+            ).textContent =
+                safeWishlist.length;
+
+        }
+
+
+        /* =========================================================
+           ADDRESS
+        ========================================================= */
+
+        function loadAddress() {
+
+            const address =
+                readJSON(
+                    ADDRESS_KEY,
+                    null
+                );
+
+
+            const element =
+                document.getElementById(
+                    "defaultAddress"
+                );
+
+
+            if (
+                !address
+            ) {
+
+                element.textContent =
+                    "Your saved delivery address will appear here.";
+
+                document.getElementById(
+                    "statAddresses"
+                ).textContent =
+                    "0";
+
+                return;
+
+            }
+
+
+            document.getElementById(
+                "statAddresses"
+            ).textContent =
+                "1";
+
+
+            element.innerHTML = `
+
+                ${escapeHtml(
+                    address.street ||
+                    address.address ||
+                    ""
+                )}
+
+                <br>
+
+                ${escapeHtml(
+                    address.city ||
+                    ""
+                )}
+
+                ${
+                    address.governorate
+                        ? "<br>" +
+                          escapeHtml(
+                              address.governorate
+                          )
+                        : ""
+                }
+
+                ${
+                    address.phone
+                        ? "<br>" +
+                          escapeHtml(
+                              address.phone
+                          )
+                        : ""
+                }
+
+            `;
+
+        }
+
+
+        /* =========================================================
+           NAVIGATION
+        ========================================================= */
+
+        function openSection(
+            sectionName
+        ) {
+
+            navItems.forEach(
+                function (
+                    item
+                ) {
+
+                    item.classList.toggle(
+                        "active",
+                        item.dataset.section ===
+                        sectionName
+                    );
+
+                }
+            );
+
+
+            sections.forEach(
+                function (
+                    section
+                ) {
+
+                    section.classList.toggle(
+                        "active",
+                        section.id ===
+                        sectionName
+                    );
+
+                }
+            );
+
+
+            window.scrollTo(
+                {
+                    top: 0,
+                    behavior: "smooth"
+                }
+            );
+
+        }
+
+
+        navItems.forEach(
+            function (
+                item
+            ) {
+
+                item.addEventListener(
+                    "click",
+                    function () {
+
+                        openSection(
+                            item.dataset.section
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        document
+            .querySelectorAll(
+                "[data-open-section]"
+            )
+            .forEach(
+                function (
+                    button
+                ) {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            openSection(
+                                button.dataset.openSection
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* =========================================================
+           SAVE PROFILE
+        ========================================================= */
+
+        document
+            .getElementById(
+                "saveProfile"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    const user =
+                        getUser() || {};
+
+
+                    user.firstName =
+                        document
+                            .getElementById(
+                                "profileFirstName"
+                            )
+                            .value
+                            .trim();
+
+
+                    user.lastName =
+                        document
+                            .getElementById(
+                                "profileLastName"
+                            )
+                            .value
+                            .trim();
+
+
+                    user.email =
+                        document
+                            .getElementById(
+                                "profileEmailInput"
+                            )
+                            .value
+                            .trim();
+
+
+                    user.phone =
+                        document
+                            .getElementById(
+                                "profilePhone"
+                            )
+                            .value
+                            .trim();
+
+
+                    user.governorate =
+                        document
+                            .getElementById(
+                                "profileGovernorate"
+                            )
+                            .value;
+
+
+                    user.city =
+                        document
+                            .getElementById(
+                                "profileCity"
+                            )
+                            .value
+                            .trim();
+
+
+                    localStorage.setItem(
+                        USER_KEY,
+                        JSON.stringify(
+                            user
+                        )
+                    );
+
+
+                    loadUser();
+
+
+                    showToast(
+                        "Profile updated",
+                        "Your KEMET profile has been updated."
+                    );
+
+                }
+            );
+
+
+        /* =========================================================
+           LANGUAGE
+        ========================================================= */
+
+        document
+            .querySelectorAll(
+                ".language-option"
+            )
+            .forEach(
+                function (
+                    option
+                ) {
+
+                    option.addEventListener(
+                        "click",
+                        function () {
+
+                            const language =
+                                option.dataset.language;
+
+
+                            localStorage.setItem(
+                                LANGUAGE_KEY,
+                                language
+                            );
+
+
+                            document
+                                .querySelectorAll(
+                                    ".language-option"
+                                )
+                                .forEach(
+                                    function (
+                                        item
+                                    ) {
+
+                                        item.classList.remove(
+                                            "active"
+                                        );
+
+                                    }
+                                );
+
+
+                            option.classList.add(
+                                "active"
+                            );
+
+
+                            showToast(
+                                "Language selected",
+                                language === "ar"
+                                    ? "Arabic is selected."
+                                    : "English is selected."
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* =========================================================
+           LOAD LANGUAGE
+        ========================================================= */
+
+        function loadLanguage() {
+
+            const language =
+                localStorage.getItem(
+                    LANGUAGE_KEY
+                ) ||
+                "en";
+
+
+            document
+                .querySelectorAll(
+                    ".language-option"
+                )
+                .forEach(
+                    function (
+                        option
+                    ) {
+
+                        option.classList.toggle(
+                            "active",
+                            option.dataset.language ===
+                            language
+                        );
+
+                    }
+                );
+
+        }
+
+
+        /* =========================================================
+           LOGOUT
+        ========================================================= */
+
+        function openLogout() {
+
+            logoutModal.classList.add(
+                "active"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "logoutButton"
+            )
+            .addEventListener(
+                "click",
+                openLogout
+            );
+
+
+        document
+            .getElementById(
+                "sidebarLogout"
+            )
+            .addEventListener(
+                "click",
+                openLogout
+            );
+
+
+        document
+            .getElementById(
+                "cancelLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    logoutModal.classList.remove(
+                        "active"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "confirmLogout"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    /* Destroys the real server session (cookie)
+                       and clears the local cache, then redirects. */
+
+                    if (window.KemetAuth) {
+
+                        window.KemetAuth.logout();
+
+                    } else {
+
+                        localStorage.removeItem(
+                            USER_KEY
+                        );
+
+                        window.location.href =
+                            "auth.html";
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           CLOSE MODAL ON BACKDROP
+        ========================================================= */
+
+        logoutModal.addEventListener(
+            "click",
+            function (
+                event
+            ) {
+
+                if (
+                    event.target ===
+                    logoutModal
+                ) {
+
+                    logoutModal.classList.remove(
+                        "active"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SECURITY BUTTONS
+        ========================================================= */
+
+        document
+            .querySelectorAll(
+                "[data-security]"
+            )
+            .forEach(
+                function (
+                    button
+                ) {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            const type =
+                                button.dataset.security;
+
+
+                            if (
+                                type ===
+                                "password"
+                            ) {
+
+                                showToast(
+                                    "Security",
+                                    "Password management will use the KEMET authentication backend."
+                                );
+
+                            }
+
+
+                            if (
+                                type ===
+                                "email"
+                            ) {
+
+                                showToast(
+                                    "Email verified",
+                                    "Your email verification status is active."
+                                );
+
+                            }
+
+
+                            if (
+                                type ===
+                                "sessions"
+                            ) {
+
+                                showToast(
+                                    "Sessions",
+                                    "Session management will be connected to the backend."
+                                );
+
+                            }
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* =========================================================
+           ADDRESS BUTTONS
+        ========================================================= */
+
+        document
+            .getElementById(
+                "addAddress"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    showToast(
+                        "Address manager",
+                        "The full address manager will be connected to checkout."
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "editAddress"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    showToast(
+                        "Edit address",
+                        "Your saved address can be edited here."
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "removeAddress"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    localStorage.removeItem(
+                        ADDRESS_KEY
+                    );
+
+
+                    loadAddress();
+
+
+                    showToast(
+                        "Address removed",
+                        "Your saved address has been removed."
+                    );
+
+                }
+            );
+
+
+        /* =========================================================
+           SEARCH
+        ========================================================= */
+
+        document
+            .getElementById(
+                "searchInput"
+            )
+            .addEventListener(
+                "keydown",
+                function (
+                    event
+                ) {
+
+                    if (
+                        event.key ===
+                        "Enter"
+                    ) {
+
+                        const query =
+                            event.target.value
+                                .trim();
+
+
+                        if (!query) {
+
+                            window.location.href =
+                                "shop.html";
+
+                            return;
+
+                        }
+
+
+                        window.location.href =
+                            "shop.html?search=" +
+                            encodeURIComponent(
+                                query
+                            );
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+
+        let toastTimer;
+
+
+        function showToast(
+            title,
+            message
+        ) {
+
+            const toast =
+                document.getElementById(
+                    "toast"
+                );
+
+
+            document.getElementById(
+                "toastTitle"
+            ).textContent =
+                title;
+
+
+            document.getElementById(
+                "toastMessage"
+            ).textContent =
+                message;
+
+
+            toast.classList.add(
+                "show"
+            );
+
+
+            clearTimeout(
+                toastTimer
+            );
+
+
+            toastTimer =
+                setTimeout(
+                    function () {
+
+                        toast.classList.remove(
+                            "show"
+                        );
+
+                    },
+                    3500
+                );
+
+        }
+
+
+        /* =========================================================
+           START APPLICATION
+        ========================================================= */
+
+        function initAccount() {
+
+            if (
+                !checkAuthentication()
+            ) {
+
+                return;
+
+            }
+
+
+            loadUser();
+
+            updateCartCount();
+
+            loadOrders();
+
+            loadWishlist();
+
+            loadAddress();
+
+            loadLanguage();
+
+        }
+
+
+        initAccount();
+
+    </script>
+
+</body>
+
+</html>
